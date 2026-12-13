@@ -76,7 +76,6 @@ function RouteView() {
       case '/services':
         return <AllServicesPage />;
       case '/services/urban-planning':
-      case '/services/transportation':
       case '/services/architectural':
       case '/services/structure':
       case '/services/mep':

@@ -26,11 +26,30 @@ export const FIRM_DETAILS = {
   phoneMobile: '+92 334 5444 640',
   phoneLandline: '+92 21 3492 3032',
   phoneOfficial: '+92-21-334-5444640',
+  whatsappNumber: '923345444640',
   website: 'www.mescomm.com',
   status: 'Private Limited Company',
   socialHandle: '@Mescomm Consulting Engineers',
   socials: ['LinkedIn', 'Facebook', 'Instagram'],
 };
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${FIRM_DETAILS.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function launchWhatsApp(message: string): string {
+  const url = buildWhatsAppUrl(message);
+  if (typeof document !== 'undefined') {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+  return url;
+}
 
 export interface RegistrationItem {
   id: string;
@@ -521,21 +540,10 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
   },
   {
-    id: 'vertical-transportation',
-    slug: 'vertical-transportation',
-    routePath: '/services/vertical-transportation',
-    number: '10',
-    title: 'Vertical Transportation',
-    summary:
-      'Traffic analysis, shaft coordination, and technical specifications for elevators, escalators, and travelators.',
-    bannerImage: IMAGES.heroSkyline,
-    items: ['Elevators', 'Escalators', 'Travelators'],
-  },
-  {
     id: 'construction-management',
     slug: 'construction-management',
     routePath: '/services/construction-management',
-    number: '11',
+    number: '10',
     title: 'Construction Management',
     summary:
       'Dedicated resident site supervision, QA/QC inspections, schedule control, and multi-contractor coordination.',
@@ -551,7 +559,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: 'bim-modeling',
     slug: 'bim-modeling',
     routePath: '/services/bim-modeling',
-    number: '12',
+    number: '11',
     title: '3D / BIM Modeling',
     summary:
       'Revit MEP & structural BIM modeling, Civil 3D infrastructure design, clash resolution, and EPANET hydraulic modeling.',
@@ -1235,7 +1243,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
 
 export interface ClientServiceItem {
   id: string;
-  group: 'Urban Planning' | 'Infra Planning & Design' | 'Civil & Architectural Services' | 'Management';
+  group: 'Urban Planning' | 'Civil & Architectural Services' | 'Management';
   name: string;
   routePath: string;
   tagline: string;
@@ -1260,23 +1268,6 @@ export const CLIENT_SERVICES: ClientServiceItem[] = [
       'EPANET Water & Sewerage Hydraulic Modeling',
       'Street Lighting & Telecom Corridor Planning',
       'Solar & Renewable Feasibility Assessments',
-    ],
-    image: IMAGES.powerSubstation,
-  },
-  {
-    id: 'transportation',
-    group: 'Infra Planning & Design',
-    name: 'Transportation',
-    routePath: '/services/transportation',
-    tagline: 'Corridor Lighting, Traffic Utilities & Vertical Mobility',
-    summary:
-      'Roadway street-lighting design, utility corridor coordination, logistics facility power systems, and building vertical transportation.',
-    deliverables: [
-      'Street & Highway Lighting Systems (Dialux)',
-      'Underground Utility Corridor Relocation & Ducting',
-      'Logistics & Cold-Chain Terminal MEP',
-      'Elevators, Escalators & Travelators Coordination',
-      'Civil 3D Road & Drainage Alignment Utilities',
     ],
     image: IMAGES.powerSubstation,
   },

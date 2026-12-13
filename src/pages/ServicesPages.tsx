@@ -7,13 +7,12 @@ import { StaggerCard, RevealBlock } from '../components/MotionPrimitives';
 import { IMAGES } from '../data/mescommData';
 
 const SERVICE_GROUPS: {
-  group: 'Urban Planning' | 'Infra Planning & Design' | 'Civil & Architectural Services' | 'Management';
+  group: 'Urban Planning' | 'Civil & Architectural Services' | 'Management';
   tone: 'green' | 'gold';
 }[] = [
   { group: 'Urban Planning', tone: 'green' },
-  { group: 'Infra Planning & Design', tone: 'gold' },
-  { group: 'Civil & Architectural Services', tone: 'green' },
   { group: 'Management', tone: 'gold' },
+  { group: 'Civil & Architectural Services', tone: 'green' },
 ];
 
 /* ============================================================================
@@ -57,33 +56,77 @@ export function AllServicesPage() {
             </h2>
           </RevealBlock>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SERVICE_GROUPS.map(({ group, tone }) => {
-              const items = CLIENT_SERVICES.filter((s) => s.group === group);
-              const isGold = tone === 'gold';
-              return (
-                <div
-                  key={group}
-                  className={`rounded-none p-6 sm:p-7 border ${
-                    isGold
-                      ? 'bg-[#FAF6EE] border-[#E7D8B7]'
-                      : 'bg-[#F8FAF9] border-[#DCE5DF]'
-                  }`}
-                >
-                  <p
-                    className={`text-xs font-bold uppercase tracking-wider mb-4 ${
-                      isGold ? 'text-[#986914]' : 'text-[#11663E]'
-                    }`}
-                  >
-                    {group}
-                  </p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <div className="space-y-6">
+              {SERVICE_GROUPS.filter((g) => g.group !== 'Civil & Architectural Services').map(
+                ({ group, tone }) => {
+                  const items = CLIENT_SERVICES.filter((s) => s.group === group);
+                  const isGold = tone === 'gold';
+                  return (
+                    <div
+                      key={group}
+                      className={`rounded-none p-6 sm:p-7 border ${
+                        isGold
+                          ? 'bg-[#FAF6EE] border-[#E7D8B7]'
+                          : 'bg-[#F8FAF9] border-[#DCE5DF]'
+                      }`}
+                    >
+                      <p
+                        className={`text-xs font-bold uppercase tracking-wider mb-4 ${
+                          isGold ? 'text-[#986914]' : 'text-[#11663E]'
+                        }`}
+                      >
+                        {group}
+                      </p>
 
+                      <div className="divide-y bg-white border border-[#DCE5DF] divide-[#E6EEE9]">
+                        {items.map((srv) => (
+                          <div key={srv.id} className="p-5 flex flex-col justify-between gap-4">
+                            <div>
+                              <h3 className="font-display text-lg font-bold text-[#0B2E1E]">
+                                {srv.name}
+                              </h3>
+                              <p className="text-xs font-medium text-[#556B5E] mt-0.5">
+                                {srv.tagline}
+                              </p>
+                              <p className="text-sm text-[#4A6154] mt-2 leading-relaxed">
+                                {srv.summary}
+                              </p>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => navigate(srv.routePath as RoutePath)}
+                              className={`inline-flex items-center gap-2 self-start px-4 py-2 rounded-[2px] text-white text-xs font-semibold transition-all ${
+                                isGold
+                                  ? 'bg-gold-gradient bg-gold-gradient-hover'
+                                  : 'bg-green-gradient bg-green-gradient-hover'
+                              }`}
+                            >
+                              <span>Explore {srv.name}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+              )}
+            </div>
+
+            {(() => {
+              const items = CLIENT_SERVICES.filter(
+                (s) => s.group === 'Civil & Architectural Services'
+              );
+              return (
+                <div className="rounded-none p-6 sm:p-7 border bg-[#F8FAF9] border-[#DCE5DF]">
+                  <p className="text-xs font-bold uppercase tracking-wider mb-4 text-[#11663E]">
+                    Civil & Architectural Services
+                  </p>
                   <div className="divide-y bg-white border border-[#DCE5DF] divide-[#E6EEE9]">
                     {items.map((srv) => (
-                      <div
-                        key={srv.id}
-                        className="p-5 flex flex-col justify-between gap-4"
-                      >
+                      <div key={srv.id} className="p-5 flex flex-col justify-between gap-4">
                         <div>
                           <h3 className="font-display text-lg font-bold text-[#0B2E1E]">
                             {srv.name}
@@ -99,11 +142,7 @@ export function AllServicesPage() {
                         <button
                           type="button"
                           onClick={() => navigate(srv.routePath as RoutePath)}
-                          className={`inline-flex items-center gap-2 self-start px-4 py-2 rounded-[2px] text-white text-xs font-semibold transition-all ${
-                            isGold
-                              ? 'bg-gold-gradient bg-gold-gradient-hover'
-                              : 'bg-green-gradient bg-green-gradient-hover'
-                          }`}
+                          className="inline-flex items-center gap-2 self-start px-4 py-2 rounded-[2px] text-white text-xs font-semibold transition-all bg-green-gradient bg-green-gradient-hover"
                         >
                           <span>Explore {srv.name}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -113,12 +152,12 @@ export function AllServicesPage() {
                   </div>
                 </div>
               );
-            })}
+            })()}
           </div>
         </div>
       </section>
 
-      {/* Complete 12 Technical Discipline Breakdown */}
+      {/* Complete 11 Technical Discipline Breakdown */}
       <section className="py-16 bg-[#F8FAF9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -127,7 +166,7 @@ export function AllServicesPage() {
                 Detailed Technical Matrix
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B2E1E]">
-                All 12 Engineering Sub-Disciplines
+                All 11 Engineering Sub-Disciplines
               </h2>
             </div>
 
@@ -192,8 +231,7 @@ export function ClientServiceDetailPage({ route }: { route: RoutePath }) {
   const { navigate } = useRouter();
   const service =
     CLIENT_SERVICES.find((s) => s.routePath === route) ?? CLIENT_SERVICES[0];
-  const isGold =
-    service.group === 'Infra Planning & Design' || service.group === 'Management';
+  const isGold = service.group === 'Management';
   const showFullMepMatrix = service.id === 'mep';
 
   return (

@@ -83,7 +83,6 @@ const NAV_GROUPS: NavGroup[] = [
         heading: 'Urban & Infra Planning',
         links: [
           { label: 'Urban Planning', path: '/services/urban-planning' },
-          { label: 'Transportation (Infra Planning & Design)', path: '/services/transportation' },
           { label: 'All Services Overview', path: '/services' },
         ],
       },

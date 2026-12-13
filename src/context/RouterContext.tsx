@@ -21,10 +21,9 @@ export type RoutePath =
   | '/sectors/residential'
   | '/sectors/hospital-healthcare'
   | '/sectors/high-rises'
-  // Services (Urban Planning, Infra Planning & Design, Civil & Architectural, Management)
+  // Services (Urban Planning, Civil & Architectural, Management)
   | '/services'
   | '/services/urban-planning'
-  | '/services/transportation'
   | '/services/architectural'
   | '/services/structure'
   | '/services/mep'
@@ -74,7 +73,6 @@ const VALID_PATHS = new Set<string>([
   '/sectors/high-rises',
   '/services',
   '/services/urban-planning',
-  '/services/transportation',
   '/services/architectural',
   '/services/structure',
   '/services/mep',

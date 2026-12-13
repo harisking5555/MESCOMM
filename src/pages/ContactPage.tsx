@@ -5,6 +5,8 @@ import {
   CLIENT_SECTORS,
   CLIENT_SERVICES,
   IMAGES,
+  buildWhatsAppUrl,
+  launchWhatsApp,
 } from '../data/mescommData';
 import { PageBanner } from '../components/PageBanner';
 import { RevealBlock } from '../components/MotionPrimitives';
@@ -17,7 +19,7 @@ export function ContactPage() {
     email: '',
     phone: '',
     sector: CLIENT_SECTORS[0].name,
-    service: CLIENT_SERVICES[4].name,
+    service: CLIENT_SERVICES[3]?.name ?? CLIENT_SERVICES[0].name,
     message: '',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -39,9 +41,23 @@ export function ContactPage() {
     return Object.keys(next).length === 0;
   };
 
+  const whatsappMessage = [
+    '*MESCOMM Consultancy Inquiry*',
+    `Name: ${formData.fullName.trim()}`,
+    formData.organization.trim() ? `Organization: ${formData.organization.trim()}` : null,
+    `Email: ${formData.email.trim()}`,
+    `Phone: ${formData.phone.trim()}`,
+    `Sector: ${formData.sector}`,
+    `Service: ${formData.service}`,
+    `Scope Summary: ${formData.message.trim()}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    launchWhatsApp(whatsappMessage);
     setSubmitted(true);
   };
 
@@ -132,22 +148,20 @@ export function ContactPage() {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="font-display text-2xl font-bold text-[#0B2E1E]">
-                    Engineering Inquiry Recorded
+                    Redirecting to WhatsApp
                   </h3>
                   <p className="text-sm text-[#4A6154] max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong className="text-[#0B2E1E]">{formData.fullName}</strong>. Your inquiry regarding{' '}
-                    <strong className="text-[#0B2E1E]">{formData.service}</strong> has been prepared for our Karachi engineering desk ({FIRM_DETAILS.emailPrimary}).
+                    Thank you, <strong className="text-[#0B2E1E]">{formData.fullName}</strong>. Your consultancy request for{' '}
+                    <strong className="text-[#0B2E1E]">{formData.service}</strong> is ready to send directly to our engineering desk on WhatsApp ({FIRM_DETAILS.phoneMobile}).
                   </p>
                   <div className="pt-2 flex flex-wrap justify-center gap-3">
                     <a
-                      href={`mailto:${FIRM_DETAILS.emailPrimary}?subject=${encodeURIComponent(
-                        `Consultancy Inquiry: ${formData.service} (${formData.sector})`
-                      )}&body=${encodeURIComponent(
-                        `Name: ${formData.fullName}\nOrganization: ${formData.organization}\nPhone: ${formData.phone}\nSector: ${formData.sector}\n\nScope:\n${formData.message}`
-                      )}`}
+                      href={buildWhatsAppUrl(whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="px-5 py-2.5 rounded-[2px] bg-green-gradient bg-green-gradient-hover text-white text-sm font-semibold transition-all"
                     >
-                      Open in Email Client
+                      Open WhatsApp Chat
                     </a>
                     <button
                       type="button"
@@ -159,7 +173,7 @@ export function ContactPage() {
                           email: '',
                           phone: '',
                           sector: CLIENT_SECTORS[0].name,
-                          service: CLIENT_SERVICES[4].name,
+                          service: CLIENT_SERVICES[3]?.name ?? CLIENT_SERVICES[0].name,
                           message: '',
                         });
                       }}
@@ -176,7 +190,7 @@ export function ContactPage() {
                       Request a Consultancy Proposal
                     </h2>
                     <p className="text-sm text-[#4A6154] mt-1">
-                      Share your project parameters and our discipline directors will respond within one business day.
+                      Complete the form below to send your project brief directly to our engineering desk on WhatsApp ({FIRM_DETAILS.phoneMobile}).
                     </p>
                   </div>
 
@@ -304,7 +318,7 @@ export function ContactPage() {
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[2px] bg-green-gradient bg-green-gradient-hover text-white text-sm font-semibold transition-all"
                   >
-                    <span>Submit Consultancy Inquiry</span>
+                    <span>Send Inquiry on WhatsApp</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>

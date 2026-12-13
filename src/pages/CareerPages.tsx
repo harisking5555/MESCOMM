@@ -1,7 +1,15 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, MapPin, Briefcase, Clock, X, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CAREER_DATA, FIRM_DETAILS, FOUNDER_DATA, IMAGES, JobOpening } from '../data/mescommData';
+import {
+  CAREER_DATA,
+  FIRM_DETAILS,
+  FOUNDER_DATA,
+  IMAGES,
+  JobOpening,
+  buildWhatsAppUrl,
+  launchWhatsApp,
+} from '../data/mescommData';
 import { useRouter } from '../context/RouterContext';
 import { PageBanner } from '../components/PageBanner';
 import { RevealBlock, StaggerCard } from '../components/MotionPrimitives';
@@ -97,9 +105,23 @@ export function JobOpportunitiesPage() {
     setApplicantNote('');
   };
 
+  const applicationMessage = activeJob
+    ? [
+        `*MESCOMM Career Application: ${activeJob.title}*`,
+        `Department: ${activeJob.department}`,
+        `Full Name: ${applicantName.trim()}`,
+        `Email: ${applicantEmail.trim()}`,
+        applicantPhone.trim() ? `Phone: ${applicantPhone.trim()}` : null,
+        applicantNote.trim() ? `PEC & Experience: ${applicantNote.trim()}` : null,
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : '';
+
   const handleApplySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!applicantName.trim() || !applicantEmail.trim()) return;
+    if (!applicantName.trim() || !applicantEmail.trim() || !activeJob) return;
+    launchWhatsApp(applicationMessage);
     setSubmitted(true);
   };
 
@@ -188,23 +210,18 @@ export function JobOpportunitiesPage() {
                 Don’t See Your Exact Discipline Listed?
               </h3>
               <p className="text-sm text-[#4A6154] mt-1">
-                Send your CV and PEC registration directly to{' '}
-                <a
-                  href={`mailto:${FIRM_DETAILS.emailPrimary}`}
-                  className="text-[#986914] font-semibold hover:underline"
-                >
-                  {FIRM_DETAILS.emailPrimary}
-                </a>
-                .
+                Send your CV and PEC registration directly to our HR &amp; Engineering desk on WhatsApp ({FIRM_DETAILS.phoneMobile}).
               </p>
             </div>
             <a
-              href={`mailto:${FIRM_DETAILS.emailPrimary}?subject=${encodeURIComponent(
-                'General Engineering Career Application — MESCOMM'
-              )}`}
+              href={buildWhatsAppUrl(
+                'Hello MESCOMM Consulting Engineers, I would like to share my engineering CV and PEC registration for career opportunities.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-[2px] bg-gold-gradient bg-gold-gradient-hover text-white text-xs font-bold whitespace-nowrap shrink-0"
             >
-              Send General CV &rarr;
+              Send CV on WhatsApp &rarr;
             </a>
           </RevealBlock>
         </div>
@@ -252,22 +269,19 @@ export function JobOpportunitiesPage() {
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h4 className="font-display text-lg font-bold text-[#0B2E1E]">
-                    Application Prepared
+                    Redirecting to WhatsApp
                   </h4>
                   <p className="text-sm text-[#4A6154]">
-                    Click below to transmit your application details and attach your CV to{' '}
-                    <strong>{FIRM_DETAILS.emailPrimary}</strong>.
+                    Click below to send your application and attach your CV directly on WhatsApp ({FIRM_DETAILS.phoneMobile}).
                   </p>
                   <a
-                    href={`mailto:${FIRM_DETAILS.emailPrimary}?subject=${encodeURIComponent(
-                      `Application: ${activeJob.title}`
-                    )}&body=${encodeURIComponent(
-                      `Applicant Name: ${applicantName}\nEmail: ${applicantEmail}\nPhone: ${applicantPhone}\n\nSummary:\n${applicantNote}`
-                    )}`}
+                    href={buildWhatsAppUrl(applicationMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-green-gradient text-white text-sm font-semibold"
                   >
                     <Check className="w-4 h-4" />
-                    <span>Open Email & Attach CV</span>
+                    <span>Open WhatsApp &amp; Send CV</span>
                   </a>
                 </div>
               ) : (
@@ -314,7 +328,7 @@ export function JobOpportunitiesPage() {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-[#0B2E1E] mb-1">
-                      PEC Registration & Key Experience
+                      PEC Registration &amp; Key Experience
                     </label>
                     <textarea
                       rows={3}
@@ -328,7 +342,7 @@ export function JobOpportunitiesPage() {
                     type="submit"
                     className="w-full py-2.5 px-5 rounded-[2px] bg-green-gradient bg-green-gradient-hover text-white text-sm font-semibold"
                   >
-                    Continue to Send CV &rarr;
+                    Send Application via WhatsApp &rarr;
                   </button>
                 </form>
               )}
