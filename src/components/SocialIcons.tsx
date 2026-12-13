@@ -4,8 +4,8 @@ import { FIRM_DETAILS } from '../data/mescommData';
 export function SocialIcons({ variant = 'dark' }: { variant?: 'dark' | 'light' }) {
   const btnClass =
     variant === 'dark'
-      ? 'w-10 h-10 rounded-lg border border-white/25 bg-white/10 hover:bg-white hover:text-[#0B2E1E] text-white flex items-center justify-center transition-colors duration-150'
-      : 'w-10 h-10 rounded-lg border border-[#DCE5DF] bg-[#F8FAF9] hover:bg-[#0B4F30] hover:text-white hover:border-[#0B4F30] text-[#0B2E1E] flex items-center justify-center transition-colors duration-150';
+      ? 'w-10 h-10 rounded-[2px] border border-white/25 bg-white/10 hover:bg-white hover:text-[#0B2E1E] text-white flex items-center justify-center transition-colors duration-150'
+      : 'w-10 h-10 rounded-[2px] border border-[#DCE5DF] bg-[#F8FAF9] hover:bg-[#0B4F30] hover:text-white hover:border-[#0B4F30] text-[#0B2E1E] flex items-center justify-center transition-colors duration-150';
 
   return (
     <div className="flex items-center gap-2.5" aria-label={`Social media profiles for ${FIRM_DETAILS.socialHandle}`}>

@@ -574,128 +574,308 @@ export interface InfrastructureProject {
   metricLabel: string;
   metricValue: string;
   scope: string;
+  scopeCategory?: string;
+  scopeServices?: string[];
+  details?: string;
+  image?: string;
 }
 
 export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
   {
-    id: 'ghandhara-solar',
-    name: 'Ghandhara – Solar Plant',
-    leadingConsultant: 'MESCOMM',
-    client: 'GECHS Limited',
-    location: 'Karachi',
-    metricLabel: 'Capacity',
-    metricValue: '50 kW',
-    scope: 'Solar Design & Supervision',
-  },
-  {
-    id: 'hansa-chs-park',
-    name: 'Hansa CHS Park',
-    leadingConsultant: 'Six-Sigma Consult',
-    client: 'Hansa CHS',
-    location: 'Karachi',
-    metricLabel: 'Area',
-    metricValue: '1 Acre',
-    scope: 'Park Lighting & Irrigation System',
+    id: 'char-minar-chorangi',
+    name: 'Rehabilitation of Char Minar Chorangi',
+    leadingConsultant: 'Saba Enterprises (EPC Contractor)',
+    client: 'Jinnah Town Karachi',
+    location: 'Bahadurabad, Karachi',
+    metricLabel: 'Extent',
+    metricValue: 'Roundabout + 2 km Road',
+    scope: 'MEP System Design (LV, Street/Façade Lighting, EV Stations, Irrigation & BOQ)',
+    scopeCategory: 'MEP System Design',
+    scopeServices: [
+      'Low Voltage Network',
+      'Street lighting system',
+      'EV Charging stations',
+      'Landscape & Façade lighting',
+      'Earthing system',
+      'Fountains water supply system',
+      'Irrigation system for plants',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is a state-of-the-art development comprising complete rehabilitation of the roundabout, parking areas, and 2 km connecting roads. The EPC contractor Saba Enterprises engaged us for the above-mentioned services.',
   },
   {
     id: 'kasib-classic-1',
     name: 'Kasib Classic-1',
     leadingConsultant: 'Six-Sigma Consult',
-    client: 'Kasib Classic',
-    location: 'Karachi',
+    client: 'Kasib Associates',
+    location: 'HUB Toll RCD Highway',
     metricLabel: 'Area',
-    metricValue: '40 Acres',
-    scope: 'Wet & Dry Utilities Design',
+    metricValue: '35 Acre',
+    scope: 'Planning & Design of Wet & Dry Utilities, Pump Station & BOQ',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      'Water Supply Network',
+      'Storm Water Network',
+      'Drainage Network',
+      'Water Pump Station',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is a state-of-the-art development including complete civil & infrastructure buildings and planning of infrastructure within premises. Near the Hub Toll on the RCD Highway, Kasib Classic – 01 covers an area of approximately 35 acres. In planning, the consultant offered adequate Right of Way comprising carriageways, green belts, sidewalks, and medians for different types of planned bungalows. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+  },
+  {
+    id: 'hybrid-land-dha-city',
+    name: '10 Acre Hybrid Land Sector-1 DHA-City',
+    leadingConsultant: 'Six-Sigma Consult',
+    client: 'Private Client',
+    location: 'M9 Motorway, Karachi',
+    metricLabel: 'Area',
+    metricValue: '10 Acre',
+    scope: 'Planning & Design of Wet & Dry Utilities, Water Pump Station & BOQ',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'Water Supply Network',
+      'Storm Water Network',
+      'Drainage Network',
+      'Water Pump Station',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is a private development in DHA City Karachi—a state-of-the-art development of a small residential boundary-wall gated community covering an area of approximately 10 acres. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+  },
+  {
+    id: 'fcc-lahore-rehab',
+    name: 'Rehabilitation of Existing Electrical Network at Forman Christian College Lahore & Central Standby Power System',
+    leadingConsultant: 'Halcrow Pakistan Pvt Ltd',
+    client: 'Forman Christian College Lahore',
+    location: 'Lahore',
+    metricLabel: 'Area',
+    metricValue: '150 Acre',
+    scope: 'Planning & Design of Dry Utilities & 11kV Central Powerhouse',
+    scopeCategory: 'Planning & Design of Dry Utilities & Powerhouse',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      '11kV Central Powerhouse',
+      'HVAC system for Powerhouse',
+      'Firefighting system for Powerhouse',
+      'Plumbing system for Powerhouse',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project consists of rehabilitation of existing overhead electrical infrastructure works, including transformation of overhead networks into an underground dry utilities system. The project features a central 11kV powerhouse with complete HVAC, firefighting, and plumbing services. The lead consultant Halcrow Pakistan Pvt Ltd engaged us for the above-mentioned services.',
   },
   {
     id: 'ghandhara-echs',
-    name: 'Ghandhara ECHS',
-    leadingConsultant: 'Six-Sigma Consult',
-    client: 'GECHS Limited',
-    location: 'Karachi',
+    name: 'Ghandhara Employees Cooperative Housing Society',
+    leadingConsultant: 'Six-Sigma Consult & Client',
+    client: 'Ghandhara Employees Cooperative Housing Society',
+    location: 'Scheme-33, Karachi',
     metricLabel: 'Area',
-    metricValue: '40 Acres',
-    scope: 'Dry Utilities Design & Supervision',
+    metricValue: '40 Acre',
+    scope: 'Utilities Design, 50kW Solar with 100 kWh BESS & Supervision',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      'Irrigation System',
+      '50kW Solar System with 100 KWH BESS',
+      'Park Lighting System',
+      'Office',
+      'Water Pump Station',
+      'BOQ & Costing',
+      'Supervision of Utilities installation, testing and commissioning',
+    ],
+    details:
+      'The Ghandhara Employees Cooperative Housing Society is in a prime part of Karachi where gated communities and development are at their peak. The society’s land covers an area of approximately 40 acres. The project is state-of-the-art including development of the complete civil & infrastructure within premises. The lead consultant Six-Sigma Consult and Client engaged us for the above-mentioned services.',
   },
   {
-    id: 'abu-dhabi-palace',
-    name: 'Abu Dhabi Palace',
-    leadingConsultant: 'Ashfaq Associates',
-    client: 'Abu Dhabi Palace',
-    location: 'Rahimyar Khan',
-    metricLabel: 'Area',
-    metricValue: '120 Acres',
-    scope: 'Dry Utilities & 8 MW Powerhouse',
-  },
-  {
-    id: 'fujaira-park-uae',
-    name: 'Fujaira Park UAE',
-    leadingConsultant: 'Ahmed Naqvi',
-    client: 'Fujairah',
-    location: 'UAE',
-    metricLabel: 'Area',
-    metricValue: '60 Acres',
-    scope: 'Dry & Wet Utilities Design',
-  },
-  {
-    id: 'gwadar-creek-city',
-    name: 'Gwadar Creek City',
-    leadingConsultant: 'Six-Sigma Consult',
-    client: 'GCC',
-    location: 'Gwadar',
-    metricLabel: 'Area',
-    metricValue: '110 Acres',
-    scope: 'Dry Utilities Design',
-  },
-  {
-    id: 'the-motor-city',
-    name: 'The Motor City',
-    leadingConsultant: 'Six-Sigma Consult',
-    client: 'The Motor City',
-    location: 'Karachi',
-    metricLabel: 'Area',
-    metricValue: '75 Acres',
-    scope: 'Dry & Wet Utilities Design',
-  },
-  {
-    id: 'pak-china-golf-city',
-    name: 'Pak China Golf City',
-    leadingConsultant: 'Six-Sigma Consult',
-    client: 'PCGC',
-    location: 'Gwadar',
-    metricLabel: 'Area',
-    metricValue: '100 Acres',
-    scope: 'Dry Utilities Design',
-  },
-  {
-    id: 'pioneer-cement-factory',
-    name: 'Pioneer Cement Factory',
-    leadingConsultant: 'HFA',
-    client: 'Pioneer Cement',
-    location: 'Khushab',
-    metricLabel: 'Area',
-    metricValue: '160 Acres',
-    scope: 'Dry Utilities Design',
-  },
-  {
-    id: 'muhammadi-park-society',
-    name: 'Muhammadi Park Society',
-    leadingConsultant: 'Six-Sigma Consult',
-    client: 'Bukhari',
-    location: 'Karachi',
-    metricLabel: 'Area',
-    metricValue: '50 Acres',
-    scope: 'Design Review of Dry Utilities',
+    id: 'dhoraji-chorangi',
+    name: 'Rehabilitation of Dhoraji Chorangi',
+    leadingConsultant: 'Saba Enterprises (EPC Contractor)',
+    client: 'Jinnah Town Karachi',
+    location: 'Dhoraji Colony, Karachi',
+    metricLabel: 'Extent',
+    metricValue: 'Roundabout + 0.5 km Road',
+    scope: 'MEP System Design (LV, Street/Façade Lighting, Fountains, Irrigation & BOQ)',
+    scopeCategory: 'MEP System Design',
+    scopeServices: [
+      'Low Voltage Network',
+      'Street lighting system',
+      'Landscape & Façade lighting',
+      'Earthing system',
+      'Fountains water supply system',
+      'Irrigation system for plants',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is a state-of-the-art development comprising complete rehabilitation of the roundabout, parking areas, and 0.5 km connecting roads. The EPC contractor Saba Enterprises engaged us for the above-mentioned services.',
   },
   {
     id: 'the-garden-residency',
     name: 'The Garden Residency',
     leadingConsultant: 'Six-Sigma Consult',
-    client: 'The Garden Residency',
-    location: 'Nooriabad, Sindh',
+    client: 'The Garden Residencies',
+    location: 'Nooriabad, M9 Motorway',
     metricLabel: 'Area',
-    metricValue: '70 Acres',
-    scope: 'Wet & Dry Utilities Design',
+    metricValue: '70 Acre',
+    scope: 'Planning & Design of Wet & Dry Utilities, Pump Station & BOQ',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      'Water Supply Network',
+      'Storm Water Network',
+      'Drainage Network',
+      'Water Pump Station',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is a state-of-the-art development including complete civil & infrastructure buildings and planning of infrastructure within premises. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+  },
+  {
+    id: 'the-motor-city',
+    name: 'The Motor City',
+    leadingConsultant: 'Six-Sigma Consult',
+    client: 'The Motor City Development by Shaikhani',
+    location: 'Northern Bypass, Karachi',
+    metricLabel: 'Area',
+    metricValue: '63 Acre',
+    scope: 'Planning & Design of Dry Utilities, CCTV & BOQ',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is a state-of-the-art development including complete civil & infrastructure buildings and planning of infrastructure within premises. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+  },
+  {
+    id: 'gwadar-creek-city',
+    name: 'Gwadar Creek City',
+    leadingConsultant: 'Six-Sigma Consult',
+    client: 'Foundation Builders & Developers',
+    location: 'Gwadar',
+    metricLabel: 'Area',
+    metricValue: '110 Acre',
+    scope: 'Planning & Design of Dry Utilities, CCTV & BOQ',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is a state-of-the-art development including complete civil & infrastructure buildings and planning of infrastructure within premises. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+  },
+  {
+    id: 'china-pakistan-golf-estate',
+    name: 'China Pakistan Golf Estate, Gwadar',
+    leadingConsultant: 'Six-Sigma Consult',
+    client: 'Empire Properties Pvt. Ltd.',
+    location: 'Gwadar',
+    metricLabel: 'Area',
+    metricValue: '155 Acre',
+    scope: 'Planning & Design of Dry Utilities, CCTV & BOQ',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      'BOQ & Costing',
+    ],
+    details:
+      'The site is allocated along a primary arterial road near the airport at Gwadar. Infrastructure development has been given high priority by the authority since the artery is the main link to CPEC development. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+  },
+  {
+    id: 'international-port-city-gwadar',
+    name: 'INTERNATIONAL PORT CITY, GWADAR',
+    leadingConsultant: 'Six-Sigma Consult',
+    client: 'Empire Properties Pvt. Ltd.',
+    location: 'Gwadar',
+    metricLabel: 'Area',
+    metricValue: '90 Acre',
+    scope: 'Planning & Design of Utilities',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      'BOQ & Costing',
+    ],
+    details:
+      'Gwadar Creek City (GCC) is 110 acres of commercial development land located at Marine Drive & Padizer Avenue. The GCC is one parcel out of the 600 acres package. The other packages are Gwadar Creek City (Phase-02) & Gwadar Creek Arena. The lead consultant Six-Sigma Consult engaged us for above mentioned services.',
+  },
+  {
+    id: 'pioneer-cement-factory',
+    name: 'INFRASTRUCTURE DEVELOPMENT AT PIONEER CEMENT FACTORY',
+    leadingConsultant: 'Six-Sigma Consult',
+    client: 'Pioneer Cement Limited',
+    location: 'Khushab, Punjab',
+    metricLabel: 'Area',
+    metricValue: '150 Acre',
+    scope: 'Planning & Design of Utilities',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Medium Voltage Network',
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Telecom & IT Ducting System',
+      'CCTV Surveillance System',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is state-of-the-art Expansion & rehabilitation of the complete Civil & Infrastructure buildings and planning of infrastructure within factory premises. The lead consultant Six-Sigma Consult engaged us for above mentioned services.',
+  },
+  {
+    id: 'development-elite-warehouses',
+    name: 'DEVELOPMENT OF ELITE WAREHOUSES',
+    leadingConsultant: 'Six-Sigma Consult',
+    client: 'MAQ BUILDERS & DEVELOPERS',
+    location: 'HUB TOLL, MOUCHKO, KARACHI',
+    metricLabel: 'Area',
+    metricValue: '08 Acre',
+    scope: 'Planning & Design of Utilities',
+    scopeCategory: 'Planning & Design of Utilities',
+    scopeServices: [
+      'Low Voltage Network',
+      'Street Lighting System',
+      'Top Supervision of Electrical works',
+      'CCTV Surveillance System',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is privately-owned facility equipped with state-of-the-art warehousing infrastructure requirements including but not limited to Street lighting, firefighting and CCTV cameras with 24/7 security surveillance and patrolling facility for private consumers. The development has 26 Nos. warehouses (each plot comprising 900-1100 sq.yds.) with RCC foundation structure with Prefabricated engineered buildings insulated with Rockwool. The facility has Office building, Commercial building, Masjid, Dispensary, Mess area and green fields designed in compliance with sound Architectural and engineering standards & requirements. The lead consultant Six-Sigma Consult engaged us for above mentioned services.',
   },
 ];
 
@@ -707,360 +887,741 @@ export interface BuildingProject {
   location: string;
   area: string;
   scope: string;
+  scopeCategory?: string;
+  scopeServices?: string[];
+  details?: string;
+  image?: string;
 }
 
 export const BUILDINGS_PROJECTS: BuildingProject[] = [
   {
-    id: 'indus-pencil',
-    name: 'Indus Pencil Factory',
-    leadingConsultant: 'MESCOMM',
-    client: 'Deer Pencil',
-    location: 'Karachi',
-    area: '80,000 Sft.',
-    scope: 'HVAC & Electrical Design',
+    id: 'dk-riaz-memorial-hospital',
+    name: 'Dr. D.K RIAZ MEMORIAL HOSPITAL TURBAT',
+    leadingConsultant: 'Architect Shariq Qazi',
+    client: 'Dr. DK Riaz Memorial',
+    location: 'KECH District TURBAT',
+    area: '88,000 Sq. ft',
+    scope: 'Complete MEP system Design',
+    scopeCategory: 'Complete MEP system Design',
+    scopeServices: [
+      'Medium Voltage Substation',
+      'Low Voltage Network',
+      'Internal lighting system',
+      'Emergency lighting system',
+      'Fire Alarm detection system',
+      'Data & Telecom System',
+      'CCTV Surveillance System',
+      'UPS system',
+      'Earthing and lightning protection',
+      'HVAC system',
+      'Medical gases network',
+      'Water Supply Network',
+      'Drainage Network',
+      'Water Pump Station',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is state-of-the-art building comprising of 02 basement, ground and 8 floors. Building has complete lab, emergency ward, consultants’ clinics and 100 beds capacity for patients. The lead consultant Architect Shariq Qazi engaged us for above mentioned services.',
+  },
+  {
+    id: 'jinnah-histopathology-lab',
+    name: 'JINNAH HISTOPATHOLOGY LAB',
+    leadingConsultant: 'Architect Shariq Qazi',
+    client: 'Jinnah Postgraduate Medical Center Hospital Karachi',
+    location: 'JPMC Karachi',
+    area: '10,000 Sq. ft',
+    scope: 'Complete MEP system Design',
+    scopeCategory: 'Complete MEP system Design',
+    scopeServices: [
+      'Low Voltage Network',
+      'Internal lighting system',
+      'Emergency lighting system',
+      'Fire Alarm detection system',
+      'Data & Telecom System',
+      'CCTV Surveillance System',
+      'UPS system',
+      'Earthing and lightning protection',
+      'HVAC system',
+      'Water Supply Network',
+      'Drainage Network',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is state-of-the-art building comprising of 02 basement, ground and 8 floors. Building has complete lab, emergency ward, consultants’ clinics and 100 beds capacity for patients. The lead consultant Architect Shariq Qazi engaged us for above mentioned services.',
   },
   {
     id: 'metromax-kcip',
-    name: 'Metromax KCIP',
-    leadingConsultant: 'MESCOMM',
-    client: 'Metrotex',
-    location: 'Karachi',
-    area: '180,000 Sft.',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'kala-kola-kcip',
-    name: 'Kala Kola Factory KCIP',
-    leadingConsultant: 'MESCOMM',
-    client: 'Kala Kola',
-    location: 'Karachi',
-    area: '115,000 Sft.',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'matver-warehouse-kcip',
-    name: 'Matver Warehouse KCIP',
-    leadingConsultant: 'MESCOMM',
-    client: 'Matver Industries',
-    location: 'Karachi',
-    area: '125,000 Sft.',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'green-chillers-cold',
-    name: 'Green Chillers Cold',
-    leadingConsultant: 'MESCOMM',
-    client: 'Coldware Industries',
-    location: 'Karachi',
-    area: '50,000 Sft.',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'office-complex-8',
-    name: 'Office Complex 8 Nos.',
-    leadingConsultant: 'Architect Shariq',
-    client: 'Institutional / Commercial Client',
-    location: 'Kachmor',
-    area: '120,000 Sft.',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'hub-salt-factory',
-    name: 'HUB Salt Factory',
-    leadingConsultant: 'SQA',
-    client: 'HUB Salt',
-    location: 'Lasbela',
-    area: '85,000 Sft.',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'hexagonal-financial',
-    name: 'Hexagonal Financial',
-    leadingConsultant: 'Architect Shariq',
-    client: 'HF-Lahore',
-    location: 'Lahore',
-    area: '100,000 Sft.',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'elite-offices-warehouses',
-    name: 'Elite Offices & Warehouses',
+    name: 'METROMAX WAREHOUSE/TEXTILE FACTORY',
     leadingConsultant: 'Six-Sigma Consult',
-    client: 'MAQ Builders',
-    location: 'HUB',
-    area: '100,000 Sft.',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'tppl-oil-terminal',
-    name: 'TPPL Oil Terminal Facility',
-    leadingConsultant: 'AI Engineers',
-    client: 'TPPL',
-    location: 'Shikarpur',
-    area: '20,000 Sft.',
-    scope: 'Electrical Design',
-  },
-  {
-    id: 'nano-tech-block',
-    name: 'Nano Technology Block',
-    leadingConsultant: 'MESCOMM',
-    client: 'NED',
-    location: 'Karachi',
-    area: '12,000 Sft.',
-    scope: 'Electrical Design',
-  },
-  {
-    id: 'mt-1000-cold-storage',
-    name: 'MT-1000 Cold Storage',
-    leadingConsultant: 'MESCOMM',
-    client: 'Coldware Industries',
-    location: 'Karachi',
-    area: '70,000 Sft.',
-    scope: 'MEP Design',
+    client: 'Metrotex Pvt Ltd',
+    location: 'Korangi Creek Industrial Park, Karachi',
+    area: '150,000 Sq. ft',
+    scope: 'Complete MEP system Design',
+    scopeCategory: 'Complete MEP system Design',
+    scopeServices: [
+      'Medium Voltage Substation',
+      'Low Voltage Network',
+      'Internal lighting system',
+      'Emergency lighting system',
+      'Fire Alarm detection system',
+      'Data & Telecom System',
+      'CCTV Surveillance System',
+      'UPS system',
+      'Earthing and lightning protection',
+      'HVAC system',
+      'Firefighting system',
+      'Water Supply Network',
+      'Drainage Network',
+      'Water Pump Station',
+      'BOQ & Costing',
+    ],
+    details:
+      'The project is one of the state-of-the-art buildings in KCIP, comprising of 01 basement, ground and 3 floors. Building has stitching, cutting, packing and warehousing of export quality clothes. The lead consultant Six-Sigma Consult engaged us for above mentioned services.',
   },
 ];
 
-export interface MultiSectorEntry {
+/* ============================================================================
+ * CLIENT-SPECIFIED HIERARCHIES (WHO WE ARE, SECTORS, SERVICES, AWARDS, CAREER)
+ * ==========================================================================*/
+
+export interface ClientSectorItem {
   id: string;
-  sector: 'Industrial' | 'Education & Public Sector' | 'Health Care & Commercial' | 'Electrical Audit & Design Review' | 'Residential';
-  title: string;
-  scope: string;
-  highlight?: string;
+  group: 'Infrastructure' | 'Building';
+  name: string;
+  routePath: string;
+  tagline: string;
+  summary: string;
+  capabilities: string[];
+  featuredProjects: string[];
+  image: string;
 }
 
-export const MULTI_SECTOR_PROJECTS: MultiSectorEntry[] = [
-  // Industrial
+export const CLIENT_SECTORS: ClientSectorItem[] = [
+  // INFRASTRUCTURE GROUP
   {
-    id: 'ind-1',
-    sector: 'Industrial',
-    title: 'MT-1000 Cold Storage, Tando Allahyar',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'ind-2',
-    sector: 'Industrial',
-    title: 'Showroom Building, Hub',
-    scope: 'Electrical Design',
-  },
-  {
-    id: 'ind-3',
-    sector: 'Industrial',
-    title: 'Airlift Warehouse, Korangi, Karachi',
-    scope: 'Electrical Design',
-  },
-  {
-    id: 'ind-4',
-    sector: 'Industrial',
-    title: 'Airlift Warehouse, Maymar Superhighway, Karachi',
-    scope: 'Electrical Design',
-  },
-  {
-    id: 'ind-5',
-    sector: 'Industrial',
-    title: 'TPPL Testing Laboratory, Keamari, Karachi',
-    scope: 'MEP Design Services',
-  },
-
-  // Education & Public Sector
-  {
-    id: 'edu-1',
-    sector: 'Education & Public Sector',
-    title: 'Forman Christian College, Lahore (160 Acres)',
-    scope:
-      'Infrastructure design of the campus: complete MV, LV, street lighting and telecom systems, including 5 MW powerhouse; MEP and structure design of a ground + two storey academic block.',
-    highlight: '160 Acres · 5 MW Powerhouse',
-  },
-  {
-    id: 'edu-2',
-    sector: 'Education & Public Sector',
-    title: 'Schools under Sindh Secondary Education Improvement Project (ADB)',
-    scope: 'MEP design of school buildings in multiple districts of Sindh.',
-    highlight: 'ADB Funded Multi-District',
-  },
-  {
-    id: 'edu-3',
-    sector: 'Education & Public Sector',
-    title: 'Foundation Public School, Gulshan-e-Iqbal',
-    scope: 'MEP design of school building including electrical, plumbing and HVAC systems.',
-  },
-  {
-    id: 'edu-4',
-    sector: 'Education & Public Sector',
-    title: 'Govt. High School – KPHCIP Project',
-    scope: 'MEP Design',
-  },
-
-  // Health Care & Commercial
-  {
-    id: 'hc-1',
-    sector: 'Health Care & Commercial',
-    title: 'Al-Khidmat Medical Center, Dadu',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'hc-2',
-    sector: 'Health Care & Commercial',
-    title: 'Medical Center, Gulshan-e-Iqbal, Karachi',
-    scope: 'MEP Design',
-  },
-  {
-    id: 'hc-3',
-    sector: 'Health Care & Commercial',
-    title: 'Dr. D.K. Riaz Hospital, Tabbat',
-    scope: 'MEP Design, HVAC, Plumbing & Electrical',
-  },
-  {
-    id: 'hc-4',
-    sector: 'Health Care & Commercial',
-    title: 'Jinnah Histopathology Lab',
-    scope: 'MEP Design, HVAC, Plumbing & Electrical',
-  },
-
-  // Electrical Audit & Design Review
-  {
-    id: 'aud-1',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Pakistan State Oil Company Ltd – Oil Terminals',
-    scope:
-      'Electrical audit of 23 oil terminals across Pakistan, including preparation of power distribution single line diagrams.',
-    highlight: '23 Terminals Nationwide',
-  },
-  {
-    id: 'aud-2',
-    sector: 'Electrical Audit & Design Review',
-    title: 'MYM Textile Industries, Karachi',
-    scope: 'Electrical audit of the whole factory, including preparation of as-built drawings.',
-  },
-  {
-    id: 'aud-3',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Afroze Textile Industries, Gulshan-e-Maymar',
-    scope: 'Electrical audit of the whole factory, including preparation of as-built drawings.',
-  },
-  {
-    id: 'aud-4',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Pearl Fabric, Korangi, Karachi',
-    scope: 'Electrical Audit',
-  },
-  {
-    id: 'aud-5',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Govt. Medical Facilities (94 Nos.), Sindh',
-    scope: 'Electrical Audit',
-    highlight: '94 Facilities Across Sindh',
-  },
-  {
-    id: 'aud-6',
-    sector: 'Electrical Audit & Design Review',
-    title: 'FORUM Office Building, Clifton, Karachi',
-    scope: 'Electrical Audit',
-  },
-  {
-    id: 'aud-7',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Airlift Warehouses (03 Sites), Karachi',
-    scope: 'Electrical Audit',
-  },
-  {
-    id: 'aud-8',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Jamia Ghousia Alvia, Sultanabad, Karachi',
-    scope: 'Electrical Audit & Solar System Review (20 kW)',
-  },
-  {
-    id: 'aud-9',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Crest Tower, DHA, Karachi',
-    scope: 'Electrical Inspection & LT Panel Audit',
-  },
-  {
-    id: 'aud-10',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Muhammadi Park Society (50 Acres), Karachi',
-    scope: 'Dry Utilities Design Review',
-  },
-  {
-    id: 'aud-11',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Sahafi Park Housing Scheme (20 Acres), Scheme-33, Karachi',
-    scope: 'Dry Utilities Design Review',
-  },
-  {
-    id: 'aud-12',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Primary Schools (06 Nos.), Haripur Hazara',
-    scope: 'Electrical & Plumbing Design Review',
-  },
-  {
-    id: 'aud-13',
-    sector: 'Electrical Audit & Design Review',
-    title: 'Govt. High School (KPHCIP Project), Karachi',
-    scope: 'Electrical & Plumbing Design Review',
-  },
-
-  // Residential
-  {
-    id: 'res-1',
-    sector: 'Residential',
-    title: 'Hostel Building, Khushab',
-    scope: 'Electrical, Mechanical & Plumbing Design',
-  },
-  {
-    id: 'res-2',
-    sector: 'Residential',
-    title: 'CEO Residence, Khushab',
-    scope: 'Electrical, Mechanical & Plumbing Design',
-  },
-];
-
-export const SECTOR_PROFILES = [
-  {
-    id: 'industrial',
-    name: 'Industrial',
+    id: 'urban-development',
+    group: 'Infrastructure',
+    name: 'Urban Development',
+    routePath: '/sectors/urban-development',
+    tagline: 'Master-Planned Townships & Utility Corridors',
     summary:
-      'Cold storage facilities, manufacturing plants, oil terminals, logistics warehouses, and cement factories engineered for uninterrupted operations.',
-    keyProjects: ['Metromax KCIP (180,000 Sft.)', 'Pioneer Cement Factory (160 Acres)', 'Indus Pencil Factory'],
+      'Integrated wet and dry utility infrastructure, MV/LV power distribution, street lighting, roundabout rehabilitations, and telecom planning for housing societies and cities.',
+    capabilities: [
+      'Masterplan Dry & Wet Utility Design',
+      'MV / LV Underground Distribution Networks',
+      'Street, Landscape & Façade Lighting & EV Stations',
+      'EPANET Water Supply, Storm Water & Drainage',
+    ],
+    featuredProjects: [
+      'China Pakistan Golf Estate, Gwadar (155 Acre)',
+      'Gwadar Creek City (110 Acre) & International Port City (90 Acre)',
+      'The Motor City, Northern Bypass Karachi (63 Acre)',
+      'Rehabilitation of Char Minar & Dhoraji Chorangi',
+    ],
+    image: IMAGES.powerSubstation,
+  },
+  {
+    id: 'public-health',
+    group: 'Infrastructure',
+    name: 'Public Health',
+    routePath: '/sectors/public-health',
+    tagline: 'Clean Water, Sanitation & Pump Stations',
+    summary:
+      'Resilient water supply networks, stormwater drainage, sewerage networks, and water pump stations safeguarding public health.',
+    capabilities: [
+      'Water Supply & Filtration Systems',
+      'Water Pump Stations & Treatment Plants',
+      'Storm Water & Drainage Networks',
+      'Fountains Water Supply & Plant Irrigation',
+    ],
+    featuredProjects: [
+      'Kasib Classic-1, HUB Toll RCD Highway (35 Acre)',
+      'The Garden Residency, Nooriabad (70 Acre)',
+      '10 Acre Hybrid Land Sector-1 DHA-City',
+    ],
+    image: IMAGES.hvacPlant,
+  },
+  {
+    id: 'communal',
+    group: 'Infrastructure',
+    name: 'Communal',
+    routePath: '/sectors/communal',
+    tagline: 'Civic, Campus & Community Infrastructure',
+    summary:
+      'Reliable utilities, 50kW solar with 100 kWh BESS microgrids, roundabout rehabilitations, and MEP infrastructure supporting civic squares and communities.',
+    capabilities: [
+      'Community Powerhouse & Substation Design',
+      'Solar PV & 100 kWh BESS Integration',
+      'Urban Roundabout MEP & EV Charging',
+      'Utility Installation Supervision & Commissioning',
+    ],
+    featuredProjects: [
+      'Ghandhara Employees Cooperative Housing Society (40 Acre)',
+      'Rehabilitation of Char Minar Chorangi (2 km Road)',
+      'Rehabilitation of Dhoraji Chorangi (0.5 km Road)',
+    ],
+    image: IMAGES.campusHealthcare,
+  },
+  {
+    id: 'amusement-parks',
+    group: 'Infrastructure',
+    name: 'Amusement / Parks',
+    routePath: '/sectors/amusement-parks',
+    tagline: 'Recreational Landscapes & Park Utilities',
+    summary:
+      'Specialized outdoor landscape & façade lighting, fountains water supply, automated irrigation networks, and park utilities.',
+    capabilities: [
+      'Park, Landscape & Façade Lighting (Dialux)',
+      'Automated Irrigation & Fountains Water Supply',
+      'Outdoor Power & ELV Surveillance',
+      'Water Features & Civic Landscaping Utilities',
+    ],
+    featuredProjects: [
+      'Rehabilitation of Char Minar Chorangi (Fountains & Irrigation)',
+      'Rehabilitation of Dhoraji Chorangi (Landscape & Fountains)',
+      'Ghandhara ECHS (Park Lighting & Irrigation System)',
+    ],
+    image: IMAGES.heroSkyline,
+  },
+
+  // BUILDING GROUP
+  {
+    id: 'offices',
+    group: 'Building',
+    name: 'Offices',
+    routePath: '/sectors/offices',
+    tagline: 'Corporate Headquarters & Administrative Blocks',
+    summary:
+      'Energy-optimized HVAC, internal/emergency lighting, structured IT/ELV cabling, and fire life-safety engineering for office complexes.',
+    capabilities: [
+      'VRF / VRV & Chilled Water HVAC Systems',
+      'Structured Data Networks & ELV Systems',
+      'Fire Detection, Suppression & Life Safety',
+      'UPS, Earthing & Power Distribution',
+    ],
+    featuredProjects: [
+      'Development of Elite Warehouses (Office & Commercial Buildings)',
+      'Ghandhara Employees Cooperative Housing Society (Society Office)',
+      'Metromax Warehouse/Textile Factory (KCIP Administrative Floors)',
+    ],
+    image: IMAGES.heroSkyline,
+  },
+  {
+    id: 'retails-commercials',
+    group: 'Building',
+    name: 'Retails / Commercials',
+    routePath: '/sectors/retails-commercials',
+    tagline: 'Commercial Complexes, Factories & Warehousing',
+    summary:
+      'High-availability MV substations, Rockwool pre-engineered warehouse infrastructure, firefighting systems, and export textile factory MEP.',
+    capabilities: [
+      'MV Substations, LV Networks & Emergency Lighting',
+      'Standby Generators & UPS Systems',
+      '26-Unit Industrial Warehouse Utilities & CCTV',
+      'Firefighting, Fire Alarm & Sprinkler Systems',
+    ],
+    featuredProjects: [
+      'Metromax Warehouse/Textile Factory, KCIP (150,000 Sq. ft)',
+      'Development of Elite Warehouses, HUB Toll (26 Units)',
+      'Infrastructure Development at Pioneer Cement Factory (150 Acre)',
+    ],
     image: IMAGES.solarIndustrial,
   },
   {
-    id: 'commercial',
-    name: 'Commercial',
+    id: 'mixed-use-developments',
+    group: 'Building',
+    name: 'Mixed Use Developments',
+    routePath: '/sectors/mixed-use-developments',
+    tagline: 'Integrated Multi-Purpose Urban Parcels',
     summary:
-      'High-rise corporate offices, financial complexes, retail showrooms, and modern multi-storey workspaces optimized for energy performance.',
-    keyProjects: ['Office Complex 8 Nos. (120,000 Sft.)', 'Hexagonal Financial Lahore', 'FORUM Office Building Audit'],
+      'Coordinated MEP, dry & wet utilities, and 3D BIM clash-free engineering uniting commercial, retail, civic, and residential zones.',
+    capabilities: [
+      'Multi-Zone HVAC & BMS Integration',
+      '3D Revit BIM Clash Detection & Resolution',
+      'Shared Powerhouse & Utility Planning',
+      'BOQ & Cost Estimation',
+    ],
+    featuredProjects: [
+      'International Port City, Gwadar (90 Acre)',
+      'The Motor City, Northern Bypass Karachi (63 Acre)',
+      'Gwadar Creek City (110 Acre)',
+    ],
     image: IMAGES.heroSkyline,
+  },
+  {
+    id: 'education',
+    group: 'Building',
+    name: 'Education',
+    routePath: '/sectors/education',
+    tagline: 'Universities, Research Campuses & Institutions',
+    summary:
+      'Complete campus electrical network rehabilitation, overhead-to-underground dry utilities transformation, and 11kV central standby powerhouses.',
+    capabilities: [
+      'Overhead-to-Underground MV/LV Conversion & 11kV Powerhouse',
+      'Powerhouse HVAC, Firefighting & Plumbing',
+      'Campus Street Lighting & Telecom Ducting',
+      'BOQ & Engineering Costing',
+    ],
+    featuredProjects: [
+      'Forman Christian College Lahore Network Rehabilitation (150 Acre)',
+      'Jinnah Histopathology Lab Diagnostic Teaching Facility (10,000 Sq. ft)',
+    ],
+    image: IMAGES.campusHealthcare,
   },
   {
     id: 'residential',
+    group: 'Building',
     name: 'Residential',
+    routePath: '/sectors/residential',
+    tagline: 'Gated Communities & Master-Planned Housing Societies',
     summary:
-      'Master-planned housing societies, residential townships, private residences, and institutional hostels with resilient wet and dry utilities.',
-    keyProjects: ['Gwadar Creek City (110 Acres)', 'The Garden Residency (70 Acres)', 'CEO Residence & Hostel, Khushab'],
+      'Safe, energy-efficient electrical, lighting, telecom, solar BESS, water supply, stormwater, and drainage networks for gated residential townships.',
+    capabilities: [
+      'Residential Wet & Dry Utilities Design',
+      '50kW Solar PV & 100 kWh BESS Solutions',
+      'Water Pump Stations, Storm Water & Drainage',
+      'CCTV Surveillance & Park Lighting',
+    ],
+    featuredProjects: [
+      'Kasib Classic-1, HUB Toll RCD Highway (35 Acre)',
+      '10 Acre Hybrid Land Sector-1 DHA-City (10 Acre)',
+      'Ghandhara ECHS, Scheme-33 Karachi (40 Acre)',
+      'The Garden Residency, Nooriabad (70 Acre)',
+    ],
     image: IMAGES.heroSkyline,
   },
   {
-    id: 'healthcare',
-    name: 'Health Care',
+    id: 'hospital-healthcare',
+    group: 'Building',
+    name: 'Hospital & Healthcare',
+    routePath: '/sectors/hospital-healthcare',
+    tagline: 'Multi-Storey Hospitals, Clinics & Histopathology Labs',
     summary:
-      'Hospitals, diagnostic histopathology laboratories, medical centers, and provincial healthcare facility electrical safety audits.',
-    keyProjects: ['Dr. D.K. Riaz Hospital, Tabbat', 'Jinnah Histopathology Lab', '94 Govt. Medical Facilities, Sindh'],
+      'Critical-care power continuity, MV substations, UPS, medical gases networks, sterile HVAC filtration, and laboratory life-safety MEP.',
+    capabilities: [
+      'MV Substations, UPS & Emergency Lighting',
+      'Medical Gases Network & Hospital HVAC',
+      'Histopathology Lab MEP & Fire Alarm Systems',
+      'Water Supply, Drainage & Pump Stations',
+    ],
+    featuredProjects: [
+      'Dr. D.K Riaz Memorial Hospital Turbat (88,000 Sq. ft · 100 Beds)',
+      'Jinnah Histopathology Lab, JPMC Karachi (10,000 Sq. ft)',
+    ],
     image: IMAGES.campusHealthcare,
   },
   {
-    id: 'educational',
-    name: 'Educational',
+    id: 'high-rises',
+    group: 'Building',
+    name: 'High Rises',
+    routePath: '/sectors/high-rises',
+    tagline: 'Multi-Storey Basements, Vertical Risers & Life Safety',
     summary:
-      'University campuses, research blocks, and secondary school infrastructure funded by international development agencies.',
-    keyProjects: ['Forman Christian College, Lahore (160 Acres)', 'Nano Technology Block, NED', 'ADB Sindh Secondary Schools'],
-    image: IMAGES.campusHealthcare,
-  },
-  {
-    id: 'infrastructure',
-    name: 'Infrastructure',
-    summary:
-      'Large-scale urban dry and wet utilities, 5–8 MW powerhouses, MV/LV networks, street lighting, parks, and solar plants across Pakistan and UAE.',
-    keyProjects: ['Abu Dhabi Palace (120 Acres, 8 MW)', 'Fujaira Park UAE (60 Acres)', 'Pak China Golf City (100 Acres)'],
-    image: IMAGES.powerSubstation,
+      'Multi-basement and tower MEP risers, earthing & lightning protection, fire alarm detection, UPS continuity, and HVAC distribution.',
+    capabilities: [
+      'Multi-Basement & Tower MEP Risers',
+      'Emergency Lighting & Fire Alarm Detection',
+      'Earthing & Lightning Protection Systems',
+      'HVAC, Water Supply & Drainage Pumps',
+    ],
+    featuredProjects: [
+      'Dr. D.K Riaz Memorial Hospital (02 Basements + G + 8 Floors)',
+      'Jinnah Histopathology Lab, JPMC (02 Basements + G + 8 Floors)',
+      'Metromax Textile Factory, KCIP (01 Basement + G + 3 Floors)',
+    ],
+    image: IMAGES.heroSkyline,
   },
 ];
+
+export interface ClientServiceItem {
+  id: string;
+  group: 'Urban Planning' | 'Infra Planning & Design' | 'Civil & Architectural Services' | 'Management';
+  name: string;
+  routePath: string;
+  tagline: string;
+  summary: string;
+  deliverables: string[];
+  image: string;
+}
+
+export const CLIENT_SERVICES: ClientServiceItem[] = [
+  {
+    id: 'urban-planning',
+    group: 'Urban Planning',
+    name: 'Urban Planning',
+    routePath: '/services/urban-planning',
+    tagline: 'Masterplan Utilities, GIS & Infrastructure Frameworks',
+    summary:
+      'Comprehensive feasibility studies, utility masterplanning, Civil 3D modeling, and EPANET hydraulic network planning for townships and campuses.',
+    deliverables: [
+      'Feasibility Studies, Reports & Site Surveys',
+      'Dry & Wet Utilities Masterplanning',
+      'Civil 3D Infrastructure Modeling',
+      'EPANET Water & Sewerage Hydraulic Modeling',
+      'Street Lighting & Telecom Corridor Planning',
+      'Solar & Renewable Feasibility Assessments',
+    ],
+    image: IMAGES.powerSubstation,
+  },
+  {
+    id: 'transportation',
+    group: 'Infra Planning & Design',
+    name: 'Transportation',
+    routePath: '/services/transportation',
+    tagline: 'Corridor Lighting, Traffic Utilities & Vertical Mobility',
+    summary:
+      'Roadway street-lighting design, utility corridor coordination, logistics facility power systems, and building vertical transportation.',
+    deliverables: [
+      'Street & Highway Lighting Systems (Dialux)',
+      'Underground Utility Corridor Relocation & Ducting',
+      'Logistics & Cold-Chain Terminal MEP',
+      'Elevators, Escalators & Travelators Coordination',
+      'Civil 3D Road & Drainage Alignment Utilities',
+    ],
+    image: IMAGES.powerSubstation,
+  },
+  {
+    id: 'architectural',
+    group: 'Civil & Architectural Services',
+    name: 'Architectural',
+    routePath: '/services/architectural',
+    tagline: 'Architectural Coordination, 3D BIM & Space Optimization',
+    summary:
+      'Seamless architectural-engineering coordination, Revit 3D modeling, daylighting/Dialux integration, and functional space planning.',
+    deliverables: [
+      'Revit 3D Building Modeling & Coordination',
+      'Architectural Lighting & Facade Integration',
+      'Clash Detection & Multi-Disciplinary Resolution',
+      'As-Built Drawings & Facility Documentation',
+      'Design Vetting & Value Engineering',
+    ],
+    image: IMAGES.bimStructure,
+  },
+  {
+    id: 'structure',
+    group: 'Civil & Architectural Services',
+    name: 'Structure',
+    routePath: '/services/structure',
+    tagline: 'Seismic Analysis, Foundations & Structural Retrofitting',
+    summary:
+      'Code-compliant structural design, seismic strengthening, foundation engineering, and structural safety assessments for buildings and industrial plants.',
+    deliverables: [
+      'Structural Design & Independent Review',
+      'Seismic Analysis & Strengthening',
+      'Structural Assessment & Retrofitting',
+      'Shallow & Deep Foundation Design',
+      'Structural Drawings, BBS & Documentation',
+    ],
+    image: IMAGES.bimStructure,
+  },
+  {
+    id: 'mep',
+    group: 'Civil & Architectural Services',
+    name: 'MEP',
+    routePath: '/services/mep',
+    tagline: 'Mechanical, Electrical, Plumbing, Fire, ELV & Solar',
+    summary:
+      'Complete one-window MEP engineering covering MV/LV substations, HVAC chilled water & VRF, plumbing & RO plants, NFPA fire safety, ELV/IT, and Solar PV/BESS.',
+    deliverables: [
+      'Electrical: MV/LV, Substations, Dialux, Standby Power, Earthing & Audits',
+      'HVAC: Chilled Water, VRF/VRV, BMS Interface, Smoke Extraction & Pressurization',
+      'Plumbing: Water Supply, Sewerage, RO/STP Plants, Rainwater, Gas & Steam',
+      'Fire Protection: Detection, Hydrants, Sprinklers, Fire Pumps & Clean Agent',
+      'IT & ELV: Active/Passive Data Networks, CCTV, Access Control & Telecom',
+      'Alternate Energy: Solar PV Design, Net Metering, BESS & Energy Audits',
+    ],
+    image: IMAGES.hvacPlant,
+  },
+  {
+    id: 'project-management',
+    group: 'Management',
+    name: 'Project Management',
+    routePath: '/services/project-management',
+    tagline: 'Construction Supervision, QA/QC & Commissioning',
+    summary:
+      'Dedicated resident site engineering, schedule monitoring, multi-contractor coordination, and testing & commissioning governance.',
+    deliverables: [
+      'Project Supervision & Resident Site Management',
+      'Quality Assurance & Quality Control (QA/QC)',
+      'Schedule Monitoring & Progress Tracking',
+      'Multi-Contractor Interface Coordination',
+      'Testing, Commissioning & Handover Audits',
+    ],
+    image: IMAGES.solarIndustrial,
+  },
+  {
+    id: 'contracts',
+    group: 'Management',
+    name: 'Contracts',
+    routePath: '/services/contracts',
+    tagline: 'Tender Documentation, BOQs, Bid Scrutiny & Procurement',
+    summary:
+      'Impartial tender specifications, Engineer’s Estimates, vendor prequalification, technical bid comparisons, and contract administration.',
+    deliverables: [
+      'Tender Documentation, Specifications & BOQs',
+      'Detailed Cost & Engineer’s Estimates',
+      'Scrutiny & Technical Analysis of Bids',
+      'Vendor Evaluation & Prequalification',
+      'Material Selection, Approvals & Retainer Consultancy',
+    ],
+    image: IMAGES.bimStructure,
+  },
+];
+
+export const WHO_WE_ARE_DETAILS = {
+  historyMilestones: [
+    {
+      year: '1998',
+      title: 'Engineering Foundations at NED University',
+      description:
+        'Founder Engr. Khursheed Ali, Director Engr. Muhammad Naeem Khan, and Director Engr. Ali Ahmed Siddiqui graduated from NED University of Engineering & Technology, Karachi—building nearly three decades of combined field and design leadership.',
+    },
+    {
+      year: '2006–2024',
+      title: 'Landmark National & International Track Record',
+      description:
+        'Leadership teams delivered Forman Christian College (160 Acres), Gwadar Creek City (240 Acres), International Port City Gwadar (640 Acres), Pioneer Cement Factory, and KCIP industrial developments.',
+    },
+    {
+      year: '09 March 2026',
+      title: 'Incorporation of MESCOMM Consulting Engineers Pvt. Ltd.',
+      description:
+        'Formally incorporated as a Private Limited Company (SECP CIN 0328691, NTN I614282) and licensed by the Pakistan Engineering Council (CONSULT/2813) in Karachi.',
+    },
+  ],
+  whyUsPillars: [
+    {
+      index: '01',
+      title: 'True Independence',
+      description:
+        'Detached from contractors, manufacturers, and financial institutions—representing solely our clients’ best interests.',
+    },
+    {
+      index: '02',
+      title: 'One-Window Delivery',
+      description:
+        'Mechanical, Electrical, Plumbing, Fire Protection, Communication/ELV, and Structure coordinated under one roof.',
+    },
+    {
+      index: '03',
+      title: '28+ Years Senior Leadership',
+      description:
+        'Every project benefits directly from principal engineers holding master’s degrees and decades of local and international experience.',
+    },
+    {
+      index: '04',
+      title: '3D BIM & Standardized Philosophy',
+      description:
+        'Revit, Civil 3D, Dialux, and EPANET modeling eliminate field clashes and deliver accurate tender BOQs.',
+    },
+    {
+      index: '05',
+      title: 'Optimized Vendor Solutions',
+      description:
+        'Impartial technical comparison of equipment ensures reliability without vendor lock-in.',
+    },
+    {
+      index: '06',
+      title: 'Focus on End-User Value',
+      description:
+        'Designs engineered for maintainability, energy efficiency, and long-term operational safety.',
+    },
+  ],
+  corporateResponsibility: [
+    {
+      title: 'Environmental Sustainability & Clean Energy',
+      detail:
+        'Integrating Solar PV, BESS storage, net metering, rainwater harvesting, grey water recycling, and energy audits to cut lifecycle carbon and utility waste.',
+    },
+    {
+      title: 'Public Education & Healthcare Infrastructure',
+      detail:
+        'Supporting community resilience through healthcare infrastructure including Dr. D.K Riaz Memorial Hospital Turbat and Jinnah Histopathology Lab, alongside civic urban rehabilitation works.',
+    },
+    {
+      title: 'Engineering Ethics & Safety Accountability',
+      detail:
+        'Strict adherence to PEC codes, NFPA life-safety standards, and transparent procurement governance.',
+    },
+    {
+      title: 'Mentorship & People Development',
+      detail:
+        'Building a sustainable practice by developing young NED and engineering graduates alongside seasoned directors.',
+    },
+  ],
+};
+
+export interface JobOpening {
+  id: string;
+  title: string;
+  department: 'Electrical' | 'Mechanical / HVAC' | 'Structure & Civil' | 'IT / ELV & BIM';
+  location: string;
+  experience: string;
+  type: string;
+  summary: string;
+}
+
+export const CAREER_DATA = {
+  whyJoinPillars: [
+    {
+      title: 'Direct Mentorship from 28+ Year Veterans',
+      description:
+        'Work directly alongside NED-trained directors and principal engineers across power, MEP, structural, and ELV disciplines.',
+    },
+    {
+      title: 'High-Impact National & UAE Projects',
+      description:
+        'Contribute to mega-townships, 5–8 MW powerhouses, industrial cold chains, hospitals, and international developments.',
+    },
+    {
+      title: 'Modern 3D BIM & Simulation Workflow',
+      description:
+        'Gain hands-on mastery in Autodesk Revit, Civil 3D, Dialux, EPANET, and international engineering standards.',
+    },
+    {
+      title: 'People-First Culture & Accountability',
+      description:
+        'Rooted in our CEO’s mission: creating a sustainable business through the development of people, accountability, and excellence.',
+    },
+  ],
+  openings: [
+    {
+      id: 'job-elec-sr',
+      title: 'Electrical Design Engineer (MV / LV & Building Systems)',
+      department: 'Electrical',
+      location: 'Karachi (Gulshan-e-Iqbal HQ)',
+      experience: '3–7 Years',
+      type: 'Full-Time',
+      summary:
+        'Design MV/LV power distribution, Dialux lighting calculations, standby power, earthing, and prepare tender BOQs.',
+    },
+    {
+      id: 'job-mech-hvac',
+      title: 'Mechanical / HVAC & Plumbing Design Engineer',
+      department: 'Mechanical / HVAC',
+      location: 'Karachi (Gulshan-e-Iqbal HQ)',
+      experience: '2–6 Years',
+      type: 'Full-Time',
+      summary:
+        'Engineer chilled-water, VRF/VRV HVAC systems, fire protection networks, and building plumbing utilities.',
+    },
+    {
+      id: 'job-bim-revit',
+      title: '3D BIM / Revit MEP Coordinator',
+      department: 'IT / ELV & BIM',
+      location: 'Karachi (Gulshan-e-Iqbal HQ)',
+      experience: '2–5 Years',
+      type: 'Full-Time',
+      summary:
+        'Lead multi-disciplinary Revit MEP modeling, Navisworks clash detection, and Civil 3D / EPANET coordination.',
+    },
+    {
+      id: 'job-site-civil',
+      title: 'Resident Site Engineer – Infrastructure & Construction',
+      department: 'Structure & Civil',
+      location: 'Karachi / Sindh Sites',
+      experience: '3–8 Years',
+      type: 'Full-Time',
+      summary:
+        'Oversee on-site QA/QC, contractor coordination, schedule monitoring, and wet/dry utilities supervision.',
+    },
+  ] as JobOpening[],
+};
+
+export interface UnifiedProjectDossier {
+  id: string;
+  routePath: string;
+  title: string;
+  category: 'Infrastructure' | 'Buildings';
+  client: string;
+  consultant: string;
+  location: string;
+  scaleLabel: string;
+  scaleValue: string;
+  scope: string;
+  scopeCategory: string;
+  scopeServices: string[];
+  details: string;
+  image: string;
+  gallery: string[];
+  theme: 'green' | 'gold';
+}
+
+const INFRA_DUMMY_IMAGES = [
+  IMAGES.powerSubstation,
+  IMAGES.heroSkyline,
+  IMAGES.solarIndustrial,
+  IMAGES.hvacPlant,
+];
+
+const BUILDING_DUMMY_IMAGES = [
+  IMAGES.campusHealthcare,
+  IMAGES.hvacPlant,
+  IMAGES.solarIndustrial,
+  IMAGES.heroSkyline,
+];
+
+export function getAllProjectDossiers(): UnifiedProjectDossier[] {
+  const infra: UnifiedProjectDossier[] = INFRASTRUCTURE_PROJECTS.map((p, idx) => {
+    const primary = p.image ?? INFRA_DUMMY_IMAGES[idx % INFRA_DUMMY_IMAGES.length];
+    return {
+      id: p.id,
+      routePath: `/projects/${p.id}`,
+      title: p.name,
+      category: 'Infrastructure',
+      client: p.client,
+      consultant: p.leadingConsultant,
+      location: p.location,
+      scaleLabel: p.metricLabel,
+      scaleValue: p.metricValue,
+      scope: p.scope,
+      scopeCategory: p.scopeCategory ?? 'Planning & Design of Utilities',
+      scopeServices: p.scopeServices ?? [p.scope],
+      details: p.details ?? p.scope,
+      image: primary,
+      gallery: [
+        primary,
+        IMAGES.heroSkyline,
+        IMAGES.powerSubstation,
+        IMAGES.bimStructure,
+        IMAGES.solarIndustrial,
+        IMAGES.hvacPlant,
+      ],
+      theme: 'green',
+    };
+  });
+
+  const buildings: UnifiedProjectDossier[] = BUILDINGS_PROJECTS.map((p, idx) => {
+    const primary = p.image ?? BUILDING_DUMMY_IMAGES[idx % BUILDING_DUMMY_IMAGES.length];
+    return {
+      id: p.id,
+      routePath: `/projects/${p.id}`,
+      title: p.name,
+      category: 'Buildings',
+      client: p.client,
+      consultant: p.leadingConsultant,
+      location: p.location,
+      scaleLabel: 'Area',
+      scaleValue: p.area,
+      scope: p.scope,
+      scopeCategory: p.scopeCategory ?? 'Complete MEP system Design',
+      scopeServices: p.scopeServices ?? [p.scope],
+      details: p.details ?? p.scope,
+      image: primary,
+      gallery: [
+        primary,
+        IMAGES.hvacPlant,
+        IMAGES.heroSkyline,
+        IMAGES.bimStructure,
+        IMAGES.solarIndustrial,
+        IMAGES.powerSubstation,
+      ],
+      theme: 'gold',
+    };
+  });
+
+  return [...infra, ...buildings];
+}
+
+
+

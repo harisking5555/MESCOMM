@@ -11,7 +11,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp (+92 334 5444 640)"
       title="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#16804E] hover:bg-[#0B4F30] text-white shadow-lg border border-white/30 flex items-center justify-center transition-all duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F30]"
+      className="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-green-gradient bg-green-gradient-hover text-white shadow-lg border border-white/30 flex items-center justify-center transition-all duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#11663E]"
     >
       <svg
         viewBox="0 0 24 24"

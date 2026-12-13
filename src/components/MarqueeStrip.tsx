@@ -14,7 +14,7 @@ export function MarqueeStrip() {
 
   return (
     <div
-      className="w-full overflow-hidden bg-[#0B4F30] text-white border-y border-[#0B2E1E] py-3.5 select-none"
+      className="w-full overflow-hidden bg-green-gradient text-white border-y border-[#083B23] py-3.5 select-none"
       aria-label="Engineering disciplines and capabilities marquee"
     >
       <div className="animate-marquee items-center">
@@ -25,7 +25,7 @@ export function MarqueeStrip() {
                 <span className="text-xs sm:text-sm font-medium tracking-wide text-white px-5 whitespace-nowrap">
                   {item}
                 </span>
-                <span className="text-white/45 text-xs" aria-hidden="true">
+                <span className="text-white/50 text-xs" aria-hidden="true">
                   &bull;
                 </span>
               </React.Fragment>

@@ -6,13 +6,20 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-forest-950: #071A11;
-  --color-forest-900: #0B2E1E;
+  --color-forest-900: #083B23;
   --color-forest-800: #0B4F30;
   --color-forest-700: #11663E;
   --color-forest-600: #16804E;
   --color-forest-500: #1E9E61;
-  --color-forest-100: #E6F2EB;
   --color-forest-50: #F2F8F4;
+
+  --color-gold-900: #6E490A;
+  --color-gold-800: #986914;
+  --color-gold-700: #B37E1C;
+  --color-gold-600: #C6922E;
+  --color-gold-500: #DFB15B;
+  --color-gold-100: #F5ECD9;
+  --color-gold-50: #FAF6EE;
 }
 
 @layer base {
@@ -38,7 +45,25 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom Green Engineering Scrollbar */
+/* Dedicated Green Gradient Family (Light-to-Dark Green) */
+.bg-green-gradient {
+  background-image: linear-gradient(135deg, #1E9E61 0%, #11663E 48%, #083B23 100%);
+}
+
+.bg-green-gradient-hover:hover {
+  background-image: linear-gradient(135deg, #22B16D 0%, #16804E 48%, #0B4F30 100%);
+}
+
+/* Dedicated Golden Gradient Family (Light-to-Dark Metallic Gold — separate from green) */
+.bg-gold-gradient {
+  background-image: linear-gradient(135deg, #DFB15B 0%, #C6922E 50%, #986914 100%);
+}
+
+.bg-gold-gradient-hover:hover {
+  background-image: linear-gradient(135deg, #E8BE6E 0%, #D4A13C 50%, #A97719 100%);
+}
+
+/* Custom Green Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
@@ -49,18 +74,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0B4F30;
+  background: linear-gradient(180deg, #1E9E61, #083B23);
   border-radius: 9999px;
   border: 2px solid #EDF3EF;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #16804E;
-}
-
 * {
   scrollbar-width: thin;
-  scrollbar-color: #0B4F30 #EDF3EF;
+  scrollbar-color: #11663E #EDF3EF;
 }
 
 /* Continuous Marquee Animation */
@@ -83,7 +104,6 @@
   animation-play-state: paused;
 }
 
-/* Subtle architectural drafting grid background */
 .bg-engineering-grid {
   background-image:
     linear-gradient(to right, rgba(11, 79, 48, 0.04) 1px, transparent 1px),

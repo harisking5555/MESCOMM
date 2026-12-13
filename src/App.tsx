@@ -13,29 +13,28 @@ import { LightningCursor } from './components/LightningCursor';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { HomePage } from './pages/HomePage';
 import {
-  AboutUsPage,
-  FirmOverviewPage,
-  RegistrationsPage,
-  VisionValuesPage,
-  CoreValuesPage,
-  FounderCeoPage,
-  TeamAssociatesPage,
-  AssociateDetailPage,
-} from './pages/FirmPages';
-import { AllServicesPage, IndividualServicePage } from './pages/ServicesPages';
+  WhoWeAreOverviewPage,
+  CeosVisionPage,
+  HistoryPage,
+  WhyUsPage,
+  CorporateResponsibilityPage,
+} from './pages/WhoWeArePages';
+import { SectorsHubPage, SectorDetailPage } from './pages/SectorsPages';
+import { AllServicesPage, ClientServiceDetailPage } from './pages/ServicesPages';
 import {
   AllProjectsPage,
   InfrastructureProjectsPage,
   BuildingsProjectsPage,
-  SectorProjectPage,
-  AuditsReviewsPage,
+  IndividualProjectPage,
 } from './pages/ProjectsPages';
 import {
-  SectorsPage,
-  MethodologyPage,
-  ClientApproachPage,
-  ContactPage,
-} from './pages/SectorsAndContactPages';
+  LeadershipOverviewPage,
+  OurTeamPage,
+  AwardsAccreditationPage,
+  AssociateDetailPage,
+} from './pages/LeadershipPages';
+import { WhyJoinUsPage, JobOpportunitiesPage } from './pages/CareerPages';
+import { ContactPage } from './pages/ContactPage';
 
 function RouteView() {
   const { currentPath } = useRouter();
@@ -44,63 +43,89 @@ function RouteView() {
     switch (currentPath) {
       case '/':
         return <HomePage />;
-      case '/about-us':
-        return <AboutUsPage />;
-      case '/firm-overview':
-        return <FirmOverviewPage />;
-      case '/registrations':
-        return <RegistrationsPage />;
-      case '/vision-values':
-        return <VisionValuesPage />;
-      case '/core-values':
-        return <CoreValuesPage />;
-      case '/leadership/founder-ceo':
-        return <FounderCeoPage />;
-      case '/team-associates':
-        return <TeamAssociatesPage />;
-      case '/associates/naeem-khan':
-        return <AssociateDetailPage associateId="naeem-khan" />;
-      case '/associates/ali-ahmed-siddiqui':
-        return <AssociateDetailPage associateId="ali-ahmed-siddiqui" />;
-      case '/associates/ubaid-yousuf':
-        return <AssociateDetailPage associateId="ubaid-yousuf" />;
+
+      // Who We Are
+      case '/who-we-are':
+        return <WhoWeAreOverviewPage />;
+      case '/who-we-are/ceos-vision':
+        return <CeosVisionPage />;
+      case '/who-we-are/history':
+        return <HistoryPage />;
+      case '/who-we-are/why-us':
+        return <WhyUsPage />;
+      case '/who-we-are/corporate-responsibility':
+        return <CorporateResponsibilityPage />;
+
+      // Sectors (Infrastructure & Building)
+      case '/sectors':
+        return <SectorsHubPage />;
+      case '/sectors/urban-development':
+      case '/sectors/public-health':
+      case '/sectors/communal':
+      case '/sectors/amusement-parks':
+      case '/sectors/offices':
+      case '/sectors/retails-commercials':
+      case '/sectors/mixed-use-developments':
+      case '/sectors/education':
+      case '/sectors/residential':
+      case '/sectors/hospital-healthcare':
+      case '/sectors/high-rises':
+        return <SectorDetailPage route={currentPath} />;
+
+      // Services
       case '/services':
         return <AllServicesPage />;
-      case '/services/consultancy':
-      case '/services/electrical':
-      case '/services/hvac':
-      case '/services/plumbing':
-      case '/services/fire-protection':
-      case '/services/mechanical':
+      case '/services/urban-planning':
+      case '/services/transportation':
+      case '/services/architectural':
       case '/services/structure':
-      case '/services/alternate-energy':
-      case '/services/procurement':
-      case '/services/vertical-transportation':
-      case '/services/construction-management':
-      case '/services/bim-modeling':
-        return <IndividualServicePage slug={currentPath.replace('/services/', '')} />;
+      case '/services/mep':
+      case '/services/project-management':
+      case '/services/contracts':
+        return <ClientServiceDetailPage route={currentPath} />;
+
+      // Projects
       case '/projects':
         return <AllProjectsPage />;
       case '/projects/infrastructure':
         return <InfrastructureProjectsPage />;
       case '/projects/buildings':
         return <BuildingsProjectsPage />;
-      case '/projects/industrial':
-      case '/projects/education':
-      case '/projects/healthcare':
-      case '/projects/residential':
-        return <SectorProjectPage route={currentPath} />;
-      case '/projects/audits-reviews':
-        return <AuditsReviewsPage />;
-      case '/sectors':
-        return <SectorsPage />;
-      case '/methodology':
-        return <MethodologyPage />;
-      case '/client-approach':
-        return <ClientApproachPage />;
+
+      // Leadership & Associates
+      case '/leadership':
+        return <LeadershipOverviewPage />;
+      case '/leadership/our-team':
+        return <OurTeamPage />;
+      case '/leadership/awards-accreditation':
+        return <AwardsAccreditationPage />;
+      case '/associates/naeem-khan':
+        return <AssociateDetailPage associateId="naeem-khan" />;
+      case '/associates/ali-ahmed-siddiqui':
+        return <AssociateDetailPage associateId="ali-ahmed-siddiqui" />;
+      case '/associates/ubaid-yousuf':
+        return <AssociateDetailPage associateId="ubaid-yousuf" />;
+
+      // Career
+      case '/career/why-join-us':
+        return <WhyJoinUsPage />;
+      case '/career/job-opportunities':
+        return <JobOpportunitiesPage />;
+
+      // Contact
       case '/contact':
         return <ContactPage />;
+
       default:
+        if (currentPath === '/projects/audits-reviews') {
+          return <AllProjectsPage />;
+        }
+        if (currentPath.startsWith('/projects/')) {
+          const projectId = currentPath.replace('/projects/', '').trim();
+          if (projectId) {
+            return <IndividualProjectPage projectId={projectId} />;
+          }
+        }
         return <HomePage />;
     }
   };

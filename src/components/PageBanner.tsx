@@ -16,6 +16,7 @@ interface PageBannerProps {
   imageAlt: string;
   breadcrumbs: BreadcrumbItem[];
   kicker?: string;
+  theme?: 'green' | 'gold';
 }
 
 export function PageBanner({
@@ -25,27 +26,33 @@ export function PageBanner({
   imageAlt,
   breadcrumbs,
   kicker,
+  theme = 'green',
 }: PageBannerProps) {
   const { navigate } = useRouter();
 
+  const scrimGradient =
+    theme === 'gold'
+      ? 'linear-gradient(95deg, rgba(78,51,8,0.62) 0%, rgba(152,105,20,0.38) 55%, rgba(198,146,46,0.14) 100%)'
+      : 'linear-gradient(95deg, rgba(9,52,32,0.62) 0%, rgba(17,102,62,0.38) 55%, rgba(30,158,97,0.14) 100%)';
+
   return (
-    <section className="relative w-full overflow-hidden bg-[#071A11] text-white border-b border-[#0B4F30]/30">
+    <section
+      className={`relative w-full overflow-hidden text-white border-b ${
+        theme === 'gold'
+          ? 'bg-[#6E490A] border-[#986914]/30'
+          : 'bg-[#083B23] border-[#0B4F30]/30'
+      }`}
+    >
       <div className="absolute inset-0">
         <ResilientImage
           src={image}
           alt={imageAlt}
-          className="w-full h-full object-cover object-center opacity-45"
+          className="w-full h-full object-cover object-center opacity-100"
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(100deg, rgba(7,26,17,0.95) 0%, rgba(11,46,30,0.85) 55%, rgba(7,26,17,0.75) 100%)',
-          }}
-        />
+        <div className="absolute inset-0" style={{ background: scrimGradient }} />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 md:py-16">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 md:py-16 drop-shadow-sm">
         <motion.nav
           aria-label="Breadcrumb"
           initial={{ opacity: 0, x: -16 }}

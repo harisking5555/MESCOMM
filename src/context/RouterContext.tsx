@@ -2,40 +2,50 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 
 export type RoutePath =
   | '/'
-  | '/about-us'
-  | '/firm-overview'
-  | '/registrations'
-  | '/vision-values'
-  | '/core-values'
-  | '/leadership/founder-ceo'
-  | '/team-associates'
-  | '/associates/naeem-khan'
-  | '/associates/ali-ahmed-siddiqui'
-  | '/associates/ubaid-yousuf'
+  // Who We Are
+  | '/who-we-are'
+  | '/who-we-are/ceos-vision'
+  | '/who-we-are/history'
+  | '/who-we-are/why-us'
+  | '/who-we-are/corporate-responsibility'
+  // Sectors (Infrastructure + Building)
+  | '/sectors'
+  | '/sectors/urban-development'
+  | '/sectors/public-health'
+  | '/sectors/communal'
+  | '/sectors/amusement-parks'
+  | '/sectors/offices'
+  | '/sectors/retails-commercials'
+  | '/sectors/mixed-use-developments'
+  | '/sectors/education'
+  | '/sectors/residential'
+  | '/sectors/hospital-healthcare'
+  | '/sectors/high-rises'
+  // Services (Urban Planning, Infra Planning & Design, Civil & Architectural, Management)
   | '/services'
-  | '/services/consultancy'
-  | '/services/electrical'
-  | '/services/hvac'
-  | '/services/plumbing'
-  | '/services/fire-protection'
-  | '/services/mechanical'
+  | '/services/urban-planning'
+  | '/services/transportation'
+  | '/services/architectural'
   | '/services/structure'
-  | '/services/alternate-energy'
-  | '/services/procurement'
-  | '/services/vertical-transportation'
-  | '/services/construction-management'
-  | '/services/bim-modeling'
+  | '/services/mep'
+  | '/services/project-management'
+  | '/services/contracts'
+  // Projects
   | '/projects'
   | '/projects/infrastructure'
   | '/projects/buildings'
-  | '/projects/industrial'
-  | '/projects/education'
-  | '/projects/healthcare'
-  | '/projects/audits-reviews'
-  | '/projects/residential'
-  | '/sectors'
-  | '/methodology'
-  | '/client-approach'
+  | `/projects/${string}`
+  // Leadership
+  | '/leadership'
+  | '/leadership/our-team'
+  | '/leadership/awards-accreditation'
+  | '/associates/naeem-khan'
+  | '/associates/ali-ahmed-siddiqui'
+  | '/associates/ubaid-yousuf'
+  // Career
+  | '/career/why-join-us'
+  | '/career/job-opportunities'
+  // Contact
   | '/contact';
 
 interface RouterContextValue {
@@ -45,46 +55,48 @@ interface RouterContextValue {
 
 const VALID_PATHS = new Set<string>([
   '/',
-  '/about-us',
-  '/firm-overview',
-  '/registrations',
-  '/vision-values',
-  '/core-values',
-  '/leadership/founder-ceo',
-  '/team-associates',
-  '/associates/naeem-khan',
-  '/associates/ali-ahmed-siddiqui',
-  '/associates/ubaid-yousuf',
+  '/who-we-are',
+  '/who-we-are/ceos-vision',
+  '/who-we-are/history',
+  '/who-we-are/why-us',
+  '/who-we-are/corporate-responsibility',
+  '/sectors',
+  '/sectors/urban-development',
+  '/sectors/public-health',
+  '/sectors/communal',
+  '/sectors/amusement-parks',
+  '/sectors/offices',
+  '/sectors/retails-commercials',
+  '/sectors/mixed-use-developments',
+  '/sectors/education',
+  '/sectors/residential',
+  '/sectors/hospital-healthcare',
+  '/sectors/high-rises',
   '/services',
-  '/services/consultancy',
-  '/services/electrical',
-  '/services/hvac',
-  '/services/plumbing',
-  '/services/fire-protection',
-  '/services/mechanical',
+  '/services/urban-planning',
+  '/services/transportation',
+  '/services/architectural',
   '/services/structure',
-  '/services/alternate-energy',
-  '/services/procurement',
-  '/services/vertical-transportation',
-  '/services/construction-management',
-  '/services/bim-modeling',
+  '/services/mep',
+  '/services/project-management',
+  '/services/contracts',
   '/projects',
   '/projects/infrastructure',
   '/projects/buildings',
-  '/projects/industrial',
-  '/projects/education',
-  '/projects/healthcare',
-  '/projects/audits-reviews',
-  '/projects/residential',
-  '/sectors',
-  '/methodology',
-  '/client-approach',
+  '/leadership',
+  '/leadership/our-team',
+  '/leadership/awards-accreditation',
+  '/associates/naeem-khan',
+  '/associates/ali-ahmed-siddiqui',
+  '/associates/ubaid-yousuf',
+  '/career/why-join-us',
+  '/career/job-opportunities',
   '/contact',
 ]);
 
 function normalizePath(raw: string): RoutePath {
   const cleaned = raw.replace(/^#/, '') || '/';
-  if (VALID_PATHS.has(cleaned)) {
+  if (VALID_PATHS.has(cleaned) || cleaned.startsWith('/projects/')) {
     return cleaned as RoutePath;
   }
   return '/';
@@ -99,8 +111,8 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [currentPath, setCurrentPath] = useState<RoutePath>(() => {
     if (typeof window === 'undefined') return '/';
     const hashPath = window.location.hash ? window.location.hash.slice(1) : '';
-    if (hashPath && VALID_PATHS.has(hashPath)) {
-      return hashPath as RoutePath;
+    if (hashPath) {
+      return normalizePath(hashPath);
     }
     return normalizePath(window.location.pathname);
   });
