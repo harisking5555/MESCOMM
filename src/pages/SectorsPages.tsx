@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Check, Building2, Compass } from 'lucide-react';
-import { CLIENT_SECTORS, IMAGES } from '../data/mescommData';
+import { CLIENT_SECTORS, CHAR_MINAR_IMAGES } from '../data/mescommData';
 import { RoutePath, useRouter } from '../context/RouterContext';
 import { PageBanner } from '../components/PageBanner';
 import { ResilientImage } from '../components/ResilientImage';
@@ -21,8 +21,8 @@ export function SectorsHubPage() {
         kicker="Industry Coverage · Infrastructure & Building"
         title="Sectors We Serve"
         subtitle="Eleven specialized sectors spanning urban infrastructure, healthcare, commercial towers, and education."
-        image={IMAGES.heroSkyline}
-        imageAlt="Modern urban skyline and commercial engineering infrastructure"
+        image={CHAR_MINAR_IMAGES[2]}
+        imageAlt="Modern urban infrastructure and commercial engineering project"
         breadcrumbs={[{ label: 'Sectors' }]}
         theme="green"
       />

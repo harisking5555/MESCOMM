@@ -11,7 +11,7 @@ import {
   Layers,
 } from 'lucide-react';
 import {
-  IMAGES,
+  CHAR_MINAR_IMAGES,
   getAllProjectDossiers,
 } from '../data/mescommData';
 import { RoutePath, useRouter } from '../context/RouterContext';
@@ -59,8 +59,8 @@ export function AllProjectsPage() {
         kicker="Selected Works · Infrastructure & Buildings"
         title="Engineering Project Portfolio"
         subtitle="Master-planned utility networks, urban roundabout rehabilitations, healthcare towers, and export industrial facilities."
-        image={IMAGES.solarIndustrial}
-        imageAlt="Industrial manufacturing complex and solar rooftop infrastructure"
+        image={CHAR_MINAR_IMAGES[0]}
+        imageAlt="Rehabilitation of Char Minar Chorangi urban engineering render"
         breadcrumbs={[{ label: 'Projects' }]}
         theme="green"
       />
@@ -229,8 +229,8 @@ export function InfrastructureProjectsPage() {
         kicker="Infrastructure Portfolio · Complete Specifications"
         title="Infrastructure Projects"
         subtitle="Roundabout rehabilitations, master-planned housing societies, CPEC Gwadar corridors, 11kV powerhouses & solar BESS utilities."
-        image={IMAGES.powerSubstation}
-        imageAlt="Infrastructure utility substation and distribution corridor"
+        image={CHAR_MINAR_IMAGES[4]}
+        imageAlt="Char Minar Chorangi roundabout and urban utility infrastructure"
         breadcrumbs={[{ label: 'Projects', path: '/projects' }, { label: 'Infrastructure' }]}
         theme="green"
       />
@@ -367,8 +367,8 @@ export function BuildingsProjectsPage() {
         kicker="Signature Buildings · Healthcare, Diagnostics & Export Factories"
         title="Buildings Projects"
         subtitle="Complete MEP design including MV substations, medical gases, HVAC, fire detection & BOQs."
-        image={IMAGES.solarIndustrial}
-        imageAlt="Industrial manufacturing facilities and multi-storey healthcare buildings"
+        image="https://i.postimg.cc/KzdrCKXc/2-Dr-D-K-Riaz-Hospital-Turbat-(1).jpg"
+        imageAlt="Dr. D.K Riaz Memorial Hospital multi-storey building MEP project"
         breadcrumbs={[{ label: 'Projects', path: '/projects' }, { label: 'Buildings' }]}
         theme="gold"
       />
@@ -562,7 +562,17 @@ export function IndividualProjectPage({ projectId }: { projectId: string }) {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                <div
+                  className={`grid gap-2 ${
+                    project.gallery.length === 3
+                      ? 'grid-cols-3'
+                      : project.gallery.length === 4
+                      ? 'grid-cols-2 sm:grid-cols-4'
+                      : project.gallery.length === 5
+                      ? 'grid-cols-3 sm:grid-cols-5'
+                      : 'grid-cols-3 sm:grid-cols-6'
+                  }`}
+                >
                   {project.gallery.map((imgUrl, idx) => (
                     <button
                       key={`${imgUrl}-${idx}`}

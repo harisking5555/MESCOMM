@@ -18,10 +18,12 @@ import {
   FOUNDER_DATA,
   VISION_MISSION_VALUES,
   WHO_WE_ARE_DETAILS,
-  IMAGES,
+  STAFF_PHOTOS,
+  CHAR_MINAR_IMAGES,
 } from '../data/mescommData';
 import { RoutePath, useRouter } from '../context/RouterContext';
 import { PageBanner } from '../components/PageBanner';
+import { ResilientImage } from '../components/ResilientImage';
 import { RevealBlock, StaggerCard } from '../components/MotionPrimitives';
 
 /* ============================================================================
@@ -73,8 +75,8 @@ export function WhoWeAreOverviewPage() {
         kicker="Who We Are · Reliable Engineering Excellence"
         title="Independent Multi-Disciplinary Engineering Consultancy"
         subtitle="Karachi-headquartered consultancy serving Pakistan and international developments."
-        image={IMAGES.heroSkyline}
-        imageAlt="Modern commercial complex engineered by MESCOMM"
+        image={STAFF_PHOTOS[0]}
+        imageAlt="MESCOMM Consulting Engineers leadership and technical team"
         breadcrumbs={[{ label: 'Who We Are' }]}
         theme="green"
       />
@@ -152,6 +154,46 @@ export function WhoWeAreOverviewPage() {
         </div>
       </section>
 
+      {/* Engineering Studio & Team Gallery */}
+      <section className="py-14 bg-white border-b border-[#DCE5DF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#11663E] mb-1.5">
+                Karachi Head Office
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B2E1E]">
+                MESCOMM Engineering Studio & Team
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/leadership/our-team')}
+              className="text-sm font-semibold text-[#11663E] hover:underline whitespace-nowrap shrink-0"
+            >
+              Meet Our Leadership & Organogram &rarr;
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {STAFF_PHOTOS.map((photoUrl, idx) => (
+              <StaggerCard
+                key={photoUrl}
+                index={idx}
+                className="aspect-[4/3] overflow-hidden border border-[#DCE5DF] bg-[#F8FAF9]"
+              >
+                <ResilientImage
+                  src={photoUrl}
+                  alt={`MESCOMM Consulting Engineers team photo ${idx + 1}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
+              </StaggerCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="py-14 bg-[#F8FAF9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
@@ -205,8 +247,8 @@ export function CeosVisionPage() {
         kicker="Founder & Chief Executive Officer"
         title="CEO’s Vision & Leadership Ethos"
         subtitle={`${FOUNDER_DATA.name} · ${FOUNDER_DATA.experience} in power systems & MEP engineering.`}
-        image={IMAGES.powerSubstation}
-        imageAlt="Medium voltage substation and power engineering systems"
+        image={CHAR_MINAR_IMAGES[0]}
+        imageAlt="Rehabilitation of Char Minar Chorangi infrastructure render"
         breadcrumbs={[
           { label: 'Who We Are', path: '/who-we-are' },
           { label: 'CEO’s Vision' },
@@ -218,15 +260,30 @@ export function CeosVisionPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <RevealBlock direction="left" className="lg:col-span-5 space-y-6">
             <div className="bg-[#FAF6EE] border border-[#E7D8B7] p-7 sm:p-8 space-y-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#986914] mb-1">
-                  Founder & CEO
-                </p>
-                <h2 className="font-display text-2xl font-bold text-[#0B2E1E]">
-                  {FOUNDER_DATA.name}
-                </h2>
-                <p className="text-sm font-medium text-[#5D4312] mt-1">
-                  {FOUNDER_DATA.experience}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white shadow-md shrink-0 bg-[#E7D8B7]">
+                  <ResilientImage
+                    src={FOUNDER_DATA.image}
+                    alt={`${FOUNDER_DATA.name} — ${FOUNDER_DATA.role}`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#986914] mb-1">
+                    {FOUNDER_DATA.role}
+                  </p>
+                  <h2 className="font-display text-2xl font-bold text-[#0B2E1E]">
+                    {FOUNDER_DATA.name}
+                  </h2>
+                  <p className="text-sm font-medium text-[#5D4312] mt-1">
+                    {FOUNDER_DATA.experience}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-white border-l-4 border-[#986914]">
+                <p className="text-sm italic font-semibold text-[#0B2E1E] leading-relaxed">
+                  “{FOUNDER_DATA.quote}”
                 </p>
               </div>
 
@@ -348,8 +405,8 @@ export function HistoryPage() {
         kicker="Heritage & Incorporation"
         title="Our History & Foundations"
         subtitle="Three decades of engineering mastery culminating in MESCOMM Consulting Engineers."
-        image={IMAGES.campusHealthcare}
-        imageAlt="Institutional campus and heritage infrastructure"
+        image={STAFF_PHOTOS[1]}
+        imageAlt="MESCOMM Consulting Engineers staff and leadership"
         breadcrumbs={[{ label: 'Who We Are', path: '/who-we-are' }, { label: 'History' }]}
         theme="green"
       />
@@ -433,8 +490,8 @@ export function WhyUsPage() {
         kicker="Client-First Advantage"
         title="Why Partner With MESCOMM"
         subtitle="Independent consultancy combining technical precision, speed, and accountability."
-        image={IMAGES.bimStructure}
-        imageAlt="3D BIM engineering coordination"
+        image={STAFF_PHOTOS[2]}
+        imageAlt="MESCOMM engineering team collaboration"
         breadcrumbs={[{ label: 'Who We Are', path: '/who-we-are' }, { label: 'Why Us' }]}
         theme="green"
       />
@@ -527,8 +584,8 @@ export function CorporateResponsibilityPage() {
         kicker="Sustainability, Ethics & Community"
         title="Corporate Responsibility"
         subtitle="Engineering low-carbon utilities, safer schools, and audited healthcare infrastructure."
-        image={IMAGES.solarIndustrial}
-        imageAlt="Solar arrays and sustainable industrial facility"
+        image="https://sixsigmaconsult.com/wp-content/uploads/2023/08/Slides_8-2048x1152.jpg"
+        imageAlt="Ghandhara ECHS sustainable solar and utility development"
         breadcrumbs={[
           { label: 'Who We Are', path: '/who-we-are' },
           { label: 'Corporate Responsibility' },

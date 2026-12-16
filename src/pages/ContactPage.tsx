@@ -4,7 +4,7 @@ import {
   FIRM_DETAILS,
   CLIENT_SECTORS,
   CLIENT_SERVICES,
-  IMAGES,
+  STAFF_PHOTOS,
   buildWhatsAppUrl,
   launchWhatsApp,
 } from '../data/mescommData';
@@ -67,8 +67,8 @@ export function ContactPage() {
         kicker="Karachi Head Office · Global Delivery"
         title="Contact MESCOMM Consulting Engineers"
         subtitle="Reach our Karachi studio for feasibility, MEP design, audits, or supervision."
-        image={IMAGES.heroSkyline}
-        imageAlt="MESCOMM Consulting Engineers corporate office outreach"
+        image={STAFF_PHOTOS[0]}
+        imageAlt="MESCOMM Consulting Engineers Karachi studio team"
         breadcrumbs={[{ label: 'Contact Us' }]}
         theme="green"
       />

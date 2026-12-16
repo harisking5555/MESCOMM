@@ -1,5 +1,29 @@
 export const LOGO_URL = 'https://i.postimg.cc/rFGwsdG2/Logo.jpg';
 
+export const LEADERSHIP_IMAGES = {
+  ceo: 'https://i.postimg.cc/4yqPvTht/Photo-of-CEO.jpg',
+  naeemKhan:
+    'https://i.postimg.cc/Vvpg9cbt/Muhammad-Naeem-Khan-Direction-Construction-Management.jpg',
+  aliSiddiqui: 'https://i.postimg.cc/Rhyd1znH/Ali-Ahmed-Siddiqui-Director-IT-ELV.jpg',
+  ubaidYousuf:
+    'https://i.postimg.cc/Vvpg9cbb/Ubaid-Yousuf-Principal-Engineer-Mechanical.jpg',
+} as const;
+
+export const STAFF_PHOTOS = [
+  'https://i.postimg.cc/Rhyd1znW/Staff-photos-(1).jpg',
+  'https://i.postimg.cc/Bbkp5G1L/Staff-photos-(2).jpg',
+  'https://i.postimg.cc/Bbkp5G18/Staff-photos-(3).jpg',
+  'https://i.postimg.cc/XqmLK0yB/Staff-photos-(4).jpg',
+] as const;
+
+export const CHAR_MINAR_IMAGES = [
+  'https://i.postimg.cc/05FDWq8t/Char-Minar-Chawrangi-Renders-images-0.jpg',
+  'https://i.postimg.cc/7Zy74MJw/Char-Minar-Chawrangi-Renders-images-1.jpg',
+  'https://i.postimg.cc/DyGsRYZ9/Char-Minar-Chawrangi-Renders-images-2.jpg',
+  'https://i.postimg.cc/Qdk7d9cF/Char-Minar-Chawrangi-Renders-images-3.jpg',
+  'https://i.postimg.cc/hG27VkyQ/Char-Minar-Chawrangi-Renders-images-4.jpg',
+];
+
 export const IMAGES = {
   heroSkyline: '/src/assets/images/hero_engineering_skyline_1796472799490.jpg',
   powerSubstation: '/src/assets/images/banner_power_substation_1796472799471.jpg',
@@ -124,29 +148,42 @@ export const INTRO_DATA = {
 
 export const FOUNDER_DATA = {
   name: 'Engr. Khursheed Ali',
-  role: 'Founder & CEO',
-  credentials: 'B.E. Electrical (1998) & M.E. Power Systems (2010), NED University of Engineering & Technology, Karachi',
+  role: 'Founder / Chief Executive Officer',
+  quote: 'Indeed, Allah loves that when one of you does a job, he perfects it',
+  image: LEADERSHIP_IMAGES.ceo,
+  credentials:
+    'B.E. Electrical (1998) & M.E. Power Systems (2010), NED University of Engineering & Technology, Karachi',
   experience: '28+ Years of Experience',
   bioParagraphs: [
-    'Engr. Khursheed Ali graduated as an Electrical Engineer in 1998 and completed his master’s degree in Power Systems in 2010 from NED University of Engineering & Technology, Karachi. He has more than 28 years of experience in electrical engineering, comprising planning and design of buildings and infrastructure development works such as Medium Voltage, Low Voltage, Street Lighting, Telecommunication systems and substation design.',
-    'Engr. Khursheed has expertise in building electrical systems, ELV systems, electrical audits, energy audits, design vetting and value engineering. He has sound experience of project management and construction supervision.',
+    'Mr. Khursheed Ali began his professional career in 1998 as a Junior Electrical Design Engineer after graduating from NED University of Engineering. He carried his academics while completing his Master’s in Engineering Program in 2010 from NED University of Engineering & Technology, Karachi.',
+    'During the start of his career, Mr. Khursheed worked on design, construction and operation & maintenance projects across different sectors of engineering. After an initial 04 years of experience, he travelled to the Kingdom of Saudi Arabia and joined International Centre Company as Project Engineer on a large-scale infrastructure project in Madina Munawwara—executing the EPC Upgradation of Street Lighting System of 18 Main Streets and proving his capabilities in both design and project execution.',
+    'In 2005, Mr. Khursheed returned to Pakistan and joined AS Consultant as an Electrical Design Engineer for 2.5 years, followed by roles with KP & Associates and Meinhardt Pakistan. In 2010, Mr. Ali joined Halcrow Pakistan Pvt Ltd as Senior Design Engineer Electrical and rose through Team Lead Electrical to General Manager MEP Design, serving Halcrow for over 15 years—the longest tenure of his career.',
+    'In 2026, Mr. Ali founded MESCOMM Consulting Engineers Pvt Ltd as the realization of his dedication to engineering excellence and professional consultancy. Within just one year of inception, MESCOMM has successfully executed multiple landmark mid-to-large-scale infrastructure and building projects, earning strong recognition across clients and industry associates.',
+    'Beyond project delivery, Mr. Khursheed has over 28 years of experience planning and designing building and infrastructure systems, and remains deeply committed to mentoring young engineers in teamwork, loyalty, sincerity, and professional integrity.',
   ],
   expertise: [
-    'Power Distribution Systems',
-    'Building Electrical Systems',
-    'ELV Systems',
-    'BOQ & Engineer’s Estimates',
-    'Electrical & Energy Audits',
+    'Medium Voltage',
+    'Low Voltage',
+    'Street Lighting',
+    'Telecommunication Systems',
+    'Data Networks',
+    'Fire Alarm System',
+    'CCTV Surveillance',
+    'Electrical Audit',
+    'Energy Audit',
     'Design Vetting',
     'Value Engineering',
+    'ELV Systems',
+    'DC Supply',
+    'Solar System',
+    'BESS',
+    'Substations',
+    'Standby Power System',
+    'UPS',
     'Project Management',
-    'Construction Supervision',
-    'MV / LV Networks',
-    'Substation Design',
-    'Street Lighting',
-    'Telecom',
   ],
-  mission: 'Create a sustainable business through the development of people, accountability and excellence.',
+  mission:
+    'Create a sustainable business through the development of people, accountability and excellence.',
 };
 
 export interface TeamDepartment {
@@ -242,6 +279,7 @@ export interface AssociateProfile {
   discipline: string;
   education: string;
   experience: string;
+  image: string;
   certifications?: string[];
   bio: string[];
 }
@@ -254,6 +292,7 @@ export const ASSOCIATES_PROFILES: AssociateProfile[] = [
     discipline: 'Civil & Structural Engineering',
     education: 'B.E. Civil Engineering (1998), NED University of Engineering & Technology, Karachi',
     experience: '28+ Years of Experience',
+    image: LEADERSHIP_IMAGES.naeemKhan,
     bio: [
       'Engr. Muhammad Naeem Khan graduated as a Civil Engineer in 1998 from NED University of Engineering & Technology, Karachi. With over 28 years of extensive experience in Structural Design and Construction Management, he has successfully designed and implemented numerous high-impact projects.',
       'As Director of Construction Management, he oversees integrated operations across the design office and on-site, ensuring the delivery of premium, client-centered engineering services. With 28 years of field experience and specialized expertise in large-scale land development, he has successfully led the infrastructure of several prominent housing societies over the last five years.',
@@ -268,6 +307,7 @@ export const ASSOCIATES_PROFILES: AssociateProfile[] = [
     education:
       'B.E. Computer Systems (1998), NED University Karachi; Master’s in Computer Networks (2009), Ryerson University, Toronto, Canada',
     experience: '28+ Years of Experience (including 13+ Years in Canada)',
+    image: LEADERSHIP_IMAGES.aliSiddiqui,
     certifications: ['VMware VCP6-DCV', 'Microsoft MCSE 2003', 'SCCM 2012 (MCTS/70-243)', 'Cisco CCNA'],
     bio: [
       'Engr. Ali Ahmed Siddiqui graduated as a Computer Systems Engineer from NED University of Engineering & Technology, Karachi in 1998. He completed his master’s in Computer Networks from Ryerson University, Toronto, Canada in 2009.',
@@ -282,6 +322,7 @@ export const ASSOCIATES_PROFILES: AssociateProfile[] = [
     discipline: 'Mechanical, HVAC, Plumbing & Firefighting',
     education: 'B.E. Mechanical Engineering (2006), NED University of Engineering & Technology, Karachi',
     experience: '20+ Years of Experience',
+    image: LEADERSHIP_IMAGES.ubaidYousuf,
     bio: [
       'Ubaid Yousuf graduated as a Mechanical Engineer in 2006 from NED University of Engineering & Technology, Karachi. With over 20 years of robust experience, he is a specialist in the design and management of complex building services.',
       'His portfolio includes advanced HVAC, plumbing and firefighting systems for industrial facilities, high-rise buildings, shopping malls, hospitals and universities. He has deep expertise in the preparation of BOQs and detailed Engineer’s Estimates, and has collaborated with Pakistan’s leading consultancy firms and industrial giants, including NESPAK, EA Consulting and GATRON.',
@@ -366,7 +407,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Consultancy Services',
     summary:
       'Independent feasibility studies, tender documentation, bid scrutiny, safety audits, and full lifecycle project supervision.',
-    bannerImage: IMAGES.bimStructure,
+    bannerImage: STAFF_PHOTOS[0],
     items: [
       'Studies, Reports, Investigations, Surveys',
       'Evaluations, Cost Estimates & Feasibility',
@@ -387,7 +428,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Electrical Systems',
     summary:
       'Medium and low voltage power distribution, Dialux lighting, standby generation, earthing, lightning protection, and energy audits.',
-    bannerImage: IMAGES.powerSubstation,
+    bannerImage: CHAR_MINAR_IMAGES[1],
     items: [
       'Lighting & Power Distribution',
       'Lighting Calculations (Dialux)',
@@ -410,7 +451,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Heating, Ventilation & Air Conditioning (HVAC) Systems',
     summary:
       'Chilled water plants, VRF/VRV conditioning, stairwell pressurization, smoke extraction, and BMS-HVAC control integration.',
-    bannerImage: IMAGES.hvacPlant,
+    bannerImage: 'https://i.postimg.cc/KzdrCKXc/2-Dr-D-K-Riaz-Hospital-Turbat-(1).jpg',
     items: [
       'Chilled Water Systems',
       'VRF / VRV Systems',
@@ -431,7 +472,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Plumbing System',
     summary:
       'Comprehensive wet utilities, RO and wastewater treatment plants, rainwater harvesting, natural gas, steam, and storage systems.',
-    bannerImage: IMAGES.hvacPlant,
+    bannerImage: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/5-1-2048x1152.jpg',
     items: [
       'Building Plumbing Systems',
       'Water Supply System',
@@ -461,7 +502,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Fire Protection Systems',
     summary:
       'Code-compliant life safety systems including sprinkler networks, hydrants, fire pumps, clean agent suppression, and detection.',
-    bannerImage: IMAGES.heroSkyline,
+    bannerImage: 'https://i.postimg.cc/nrGjTMp2/5-Metromax-Textile-Factory-KCIP-Karachi-(1).jpg',
     items: [
       'Fire Detection & Alarm Systems',
       'Fire Hose Reel Systems',
@@ -481,7 +522,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Mechanical Systems',
     summary:
       'Industrial and commercial mechanical utilities, pumping stations, LPG/SNGPL piping, and compressed air networks.',
-    bannerImage: IMAGES.hvacPlant,
+    bannerImage: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/2-13-2048x1536.jpg',
     items: [
       'Mechanical Utilities Design',
       'Pumping Systems',
@@ -497,7 +538,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Structure Engineering',
     summary:
       'Seismic structural design, foundation engineering, structural safety assessments, and retrofitting documentation.',
-    bannerImage: IMAGES.bimStructure,
+    bannerImage: STAFF_PHOTOS[1],
     items: [
       'Structural Design & Review',
       'Seismic Analysis & Strengthening',
@@ -514,7 +555,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Alternate Energy Systems',
     summary:
       'Solar PV plant engineering, net metering, renewable feasibility assessments, and industrial energy efficiency audits.',
-    bannerImage: IMAGES.solarIndustrial,
+    bannerImage: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/Slides_8-2048x1152.jpg',
     items: [
       'Solar PV Systems Design',
       'Energy Audits',
@@ -531,7 +572,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Procurement Services',
     summary:
       'Unbiased vendor prequalification, technical bid comparison, material submittals, and procurement advisory.',
-    bannerImage: IMAGES.bimStructure,
+    bannerImage: STAFF_PHOTOS[2],
     items: [
       'Vendor Evaluation & Prequalification',
       'Material Selection & Approvals',
@@ -547,7 +588,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: 'Construction Management',
     summary:
       'Dedicated resident site supervision, QA/QC inspections, schedule control, and multi-contractor coordination.',
-    bannerImage: IMAGES.powerSubstation,
+    bannerImage: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3-2.jpeg',
     items: [
       'Project Supervision',
       'Quality Assurance',
@@ -563,7 +604,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     title: '3D / BIM Modeling',
     summary:
       'Revit MEP & structural BIM modeling, Civil 3D infrastructure design, clash resolution, and EPANET hydraulic modeling.',
-    bannerImage: IMAGES.bimStructure,
+    bannerImage: STAFF_PHOTOS[3],
     items: [
       'Revit Building Modeling',
       'Civil 3D / Infrastructure Modeling',
@@ -586,6 +627,7 @@ export interface InfrastructureProject {
   scopeServices?: string[];
   details?: string;
   image?: string;
+  gallery?: string[];
 }
 
 export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
@@ -611,6 +653,8 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The project is a state-of-the-art development comprising complete rehabilitation of the roundabout, parking areas, and 2 km connecting roads. The EPC contractor Saba Enterprises engaged us for the above-mentioned services.',
+    image: CHAR_MINAR_IMAGES[0],
+    gallery: CHAR_MINAR_IMAGES,
   },
   {
     id: 'kasib-classic-1',
@@ -636,6 +680,13 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The project is a state-of-the-art development including complete civil & infrastructure buildings and planning of infrastructure within premises. Near the Hub Toll on the RCD Highway, Kasib Classic – 01 covers an area of approximately 35 acres. In planning, the consultant offered adequate Right of Way comprising carriageways, green belts, sidewalks, and medians for different types of planned bungalows. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/5-1-2048x1152.jpg',
+    gallery: [
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/5-1-2048x1152.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/4-1-2048x1152.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3-1-2048x1152.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/2-2048x1152.jpg',
+    ],
   },
   {
     id: 'hybrid-land-dha-city',
@@ -712,6 +763,13 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The Ghandhara Employees Cooperative Housing Society is in a prime part of Karachi where gated communities and development are at their peak. The society’s land covers an area of approximately 40 acres. The project is state-of-the-art including development of the complete civil & infrastructure within premises. The lead consultant Six-Sigma Consult and Client engaged us for the above-mentioned services.',
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/Slides_8-2048x1152.jpg',
+    gallery: [
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/Slides_8-2048x1152.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/Slides_15-2048x1152.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/Slides_2-2048x1152.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/Final_Gate_Night-5-2048x1153.jpg',
+    ],
   },
   {
     id: 'dhoraji-chorangi',
@@ -780,6 +838,12 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The project is a state-of-the-art development including complete civil & infrastructure buildings and planning of infrastructure within premises. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/1-6.jpg',
+    gallery: [
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/1-6.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/5-1.jpeg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3-4-2048x1536.jpg',
+    ],
   },
   {
     id: 'gwadar-creek-city',
@@ -801,6 +865,12 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The project is a state-of-the-art development including complete civil & infrastructure buildings and planning of infrastructure within premises. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/h-2048x1152.jpg',
+    gallery: [
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/h-2048x1152.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/f-2048x1152.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/g-2048x1152.jpg',
+    ],
   },
   {
     id: 'china-pakistan-golf-estate',
@@ -822,6 +892,13 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The site is allocated along a primary arterial road near the airport at Gwadar. Infrastructure development has been given high priority by the authority since the artery is the main link to CPEC development. The lead consultant Six-Sigma Consult engaged us for the above-mentioned services.',
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/6-2.jpg',
+    gallery: [
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/6-2.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3-2.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/2-1.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/7-1.jpg',
+    ],
   },
   {
     id: 'international-port-city-gwadar',
@@ -843,6 +920,13 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'Gwadar Creek City (GCC) is 110 acres of commercial development land located at Marine Drive & Padizer Avenue. The GCC is one parcel out of the 600 acres package. The other packages are Gwadar Creek City (Phase-02) & Gwadar Creek Arena. The lead consultant Six-Sigma Consult engaged us for above mentioned services.',
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3.jpeg',
+    gallery: [
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3.jpeg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/5-3-2048x1536.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/1-3-2048x1037.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/2.jpeg',
+    ],
   },
   {
     id: 'pioneer-cement-factory',
@@ -864,6 +948,13 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The project is state-of-the-art Expansion & rehabilitation of the complete Civil & Infrastructure buildings and planning of infrastructure within factory premises. The lead consultant Six-Sigma Consult engaged us for above mentioned services.',
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/2-13-2048x1536.jpg',
+    gallery: [
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/2-13-2048x1536.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3-12-2048x1536.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/4-10-2048x1536.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/5-14-2048x1536.jpg',
+    ],
   },
   {
     id: 'development-elite-warehouses',
@@ -884,6 +975,13 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The project is privately-owned facility equipped with state-of-the-art warehousing infrastructure requirements including but not limited to Street lighting, firefighting and CCTV cameras with 24/7 security surveillance and patrolling facility for private consumers. The development has 26 Nos. warehouses (each plot comprising 900-1100 sq.yds.) with RCC foundation structure with Prefabricated engineered buildings insulated with Rockwool. The facility has Office building, Commercial building, Masjid, Dispensary, Mess area and green fields designed in compliance with sound Architectural and engineering standards & requirements. The lead consultant Six-Sigma Consult engaged us for above mentioned services.',
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3-2.jpeg',
+    gallery: [
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3-2.jpeg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/4-6-2048x1542.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/5-10-2048x1542.jpg',
+      'https://sixsigmaconsult.com/wp-content/uploads/2023/08/6-8-2048x1536.jpg',
+    ],
   },
 ];
 
@@ -899,6 +997,7 @@ export interface BuildingProject {
   scopeServices?: string[];
   details?: string;
   image?: string;
+  gallery?: string[];
 }
 
 export const BUILDINGS_PROJECTS: BuildingProject[] = [
@@ -930,6 +1029,13 @@ export const BUILDINGS_PROJECTS: BuildingProject[] = [
     ],
     details:
       'The project is state-of-the-art building comprising of 02 basement, ground and 8 floors. Building has complete lab, emergency ward, consultants’ clinics and 100 beds capacity for patients. The lead consultant Architect Shariq Qazi engaged us for above mentioned services.',
+    image: 'https://i.postimg.cc/KzdrCKXc/2-Dr-D-K-Riaz-Hospital-Turbat-(1).jpg',
+    gallery: [
+      'https://i.postimg.cc/KzdrCKXc/2-Dr-D-K-Riaz-Hospital-Turbat-(1).jpg',
+      'https://i.postimg.cc/FKCxgWD3/2-Dr-D-K-Riaz-Hospital-Turbat-(1).png',
+      'https://i.postimg.cc/90Zt2WVz/2-Dr-D-K-Riaz-Hospital-Turbat-(2).jpg',
+      'https://i.postimg.cc/0jDdv8xp/2-Dr-D-K-Riaz-Hospital-Turbat-(3).jpg',
+    ],
   },
   {
     id: 'jinnah-histopathology-lab',
@@ -956,6 +1062,13 @@ export const BUILDINGS_PROJECTS: BuildingProject[] = [
     ],
     details:
       'The project is state-of-the-art building comprising of 02 basement, ground and 8 floors. Building has complete lab, emergency ward, consultants’ clinics and 100 beds capacity for patients. The lead consultant Architect Shariq Qazi engaged us for above mentioned services.',
+    image: 'https://i.postimg.cc/nhc7RKs1/3-Jinnah-Histopathology-Lab-Karachi-(1).png',
+    gallery: [
+      'https://i.postimg.cc/nhc7RKs1/3-Jinnah-Histopathology-Lab-Karachi-(1).png',
+      'https://i.postimg.cc/CKR8YFs0/3-Jinnah-Histopathology-Lab-Karachi-(2).png',
+      'https://i.postimg.cc/x1xmWkMV/3-Jinnah-Histopathology-Lab-Karachi-(3).png',
+      'https://i.postimg.cc/Gp4Drcx1/3-Jinnah-Histopathology-Lab-Karachi-(4).png',
+    ],
   },
   {
     id: 'metromax-kcip',
@@ -985,6 +1098,12 @@ export const BUILDINGS_PROJECTS: BuildingProject[] = [
     ],
     details:
       'The project is one of the state-of-the-art buildings in KCIP, comprising of 01 basement, ground and 3 floors. Building has stitching, cutting, packing and warehousing of export quality clothes. The lead consultant Six-Sigma Consult engaged us for above mentioned services.',
+    image: 'https://i.postimg.cc/nrGjTMp2/5-Metromax-Textile-Factory-KCIP-Karachi-(1).jpg',
+    gallery: [
+      'https://i.postimg.cc/nrGjTMp2/5-Metromax-Textile-Factory-KCIP-Karachi-(1).jpg',
+      'https://i.postimg.cc/MHmMtXqb/5-Metromax-Textile-Factory-KCIP-Karachi-(2).jpg',
+      'https://i.postimg.cc/L53Yvh2V/5-Metromax-Textile-Factory-KCIP-Karachi-(3).jpg',
+    ],
   },
 ];
 
@@ -1026,7 +1145,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'The Motor City, Northern Bypass Karachi (63 Acre)',
       'Rehabilitation of Char Minar & Dhoraji Chorangi',
     ],
-    image: IMAGES.powerSubstation,
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/6-2.jpg',
   },
   {
     id: 'public-health',
@@ -1047,7 +1166,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'The Garden Residency, Nooriabad (70 Acre)',
       '10 Acre Hybrid Land Sector-1 DHA-City',
     ],
-    image: IMAGES.hvacPlant,
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/5-1-2048x1152.jpg',
   },
   {
     id: 'communal',
@@ -1068,7 +1187,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Rehabilitation of Char Minar Chorangi (2 km Road)',
       'Rehabilitation of Dhoraji Chorangi (0.5 km Road)',
     ],
-    image: IMAGES.campusHealthcare,
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/Slides_8-2048x1152.jpg',
   },
   {
     id: 'amusement-parks',
@@ -1089,7 +1208,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Rehabilitation of Dhoraji Chorangi (Landscape & Fountains)',
       'Ghandhara ECHS (Park Lighting & Irrigation System)',
     ],
-    image: IMAGES.heroSkyline,
+    image: CHAR_MINAR_IMAGES[0],
   },
 
   // BUILDING GROUP
@@ -1112,7 +1231,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Ghandhara Employees Cooperative Housing Society (Society Office)',
       'Metromax Warehouse/Textile Factory (KCIP Administrative Floors)',
     ],
-    image: IMAGES.heroSkyline,
+    image: STAFF_PHOTOS[0],
   },
   {
     id: 'retails-commercials',
@@ -1133,7 +1252,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Development of Elite Warehouses, HUB Toll (26 Units)',
       'Infrastructure Development at Pioneer Cement Factory (150 Acre)',
     ],
-    image: IMAGES.solarIndustrial,
+    image: 'https://i.postimg.cc/nrGjTMp2/5-Metromax-Textile-Factory-KCIP-Karachi-(1).jpg',
   },
   {
     id: 'mixed-use-developments',
@@ -1154,7 +1273,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'The Motor City, Northern Bypass Karachi (63 Acre)',
       'Gwadar Creek City (110 Acre)',
     ],
-    image: IMAGES.heroSkyline,
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/3.jpeg',
   },
   {
     id: 'education',
@@ -1174,7 +1293,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Forman Christian College Lahore Network Rehabilitation (150 Acre)',
       'Jinnah Histopathology Lab Diagnostic Teaching Facility (10,000 Sq. ft)',
     ],
-    image: IMAGES.campusHealthcare,
+    image: 'https://i.postimg.cc/nhc7RKs1/3-Jinnah-Histopathology-Lab-Karachi-(1).png',
   },
   {
     id: 'residential',
@@ -1196,7 +1315,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Ghandhara ECHS, Scheme-33 Karachi (40 Acre)',
       'The Garden Residency, Nooriabad (70 Acre)',
     ],
-    image: IMAGES.heroSkyline,
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/1-6.jpg',
   },
   {
     id: 'hospital-healthcare',
@@ -1216,7 +1335,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Dr. D.K Riaz Memorial Hospital Turbat (88,000 Sq. ft · 100 Beds)',
       'Jinnah Histopathology Lab, JPMC Karachi (10,000 Sq. ft)',
     ],
-    image: IMAGES.campusHealthcare,
+    image: 'https://i.postimg.cc/KzdrCKXc/2-Dr-D-K-Riaz-Hospital-Turbat-(1).jpg',
   },
   {
     id: 'high-rises',
@@ -1237,7 +1356,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Jinnah Histopathology Lab, JPMC (02 Basements + G + 8 Floors)',
       'Metromax Textile Factory, KCIP (01 Basement + G + 3 Floors)',
     ],
-    image: IMAGES.heroSkyline,
+    image: 'https://i.postimg.cc/FKCxgWD3/2-Dr-D-K-Riaz-Hospital-Turbat-(1).png',
   },
 ];
 
@@ -1269,7 +1388,7 @@ export const CLIENT_SERVICES: ClientServiceItem[] = [
       'Street Lighting & Telecom Corridor Planning',
       'Solar & Renewable Feasibility Assessments',
     ],
-    image: IMAGES.powerSubstation,
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/h-2048x1152.jpg',
   },
   {
     id: 'architectural',
@@ -1286,7 +1405,7 @@ export const CLIENT_SERVICES: ClientServiceItem[] = [
       'As-Built Drawings & Facility Documentation',
       'Design Vetting & Value Engineering',
     ],
-    image: IMAGES.bimStructure,
+    image: CHAR_MINAR_IMAGES[2],
   },
   {
     id: 'structure',
@@ -1303,7 +1422,7 @@ export const CLIENT_SERVICES: ClientServiceItem[] = [
       'Shallow & Deep Foundation Design',
       'Structural Drawings, BBS & Documentation',
     ],
-    image: IMAGES.bimStructure,
+    image: 'https://sixsigmaconsult.com/wp-content/uploads/2023/08/2-13-2048x1536.jpg',
   },
   {
     id: 'mep',
@@ -1321,7 +1440,7 @@ export const CLIENT_SERVICES: ClientServiceItem[] = [
       'IT & ELV: Active/Passive Data Networks, CCTV, Access Control & Telecom',
       'Alternate Energy: Solar PV Design, Net Metering, BESS & Energy Audits',
     ],
-    image: IMAGES.hvacPlant,
+    image: 'https://i.postimg.cc/nrGjTMp2/5-Metromax-Textile-Factory-KCIP-Karachi-(1).jpg',
   },
   {
     id: 'project-management',
@@ -1338,7 +1457,7 @@ export const CLIENT_SERVICES: ClientServiceItem[] = [
       'Multi-Contractor Interface Coordination',
       'Testing, Commissioning & Handover Audits',
     ],
-    image: IMAGES.solarIndustrial,
+    image: STAFF_PHOTOS[1],
   },
   {
     id: 'contracts',
@@ -1355,7 +1474,7 @@ export const CLIENT_SERVICES: ClientServiceItem[] = [
       'Vendor Evaluation & Prequalification',
       'Material Selection, Approvals & Retainer Consultancy',
     ],
-    image: IMAGES.bimStructure,
+    image: STAFF_PHOTOS[2],
   },
 ];
 
@@ -1554,7 +1673,21 @@ const BUILDING_DUMMY_IMAGES = [
 
 export function getAllProjectDossiers(): UnifiedProjectDossier[] {
   const infra: UnifiedProjectDossier[] = INFRASTRUCTURE_PROJECTS.map((p, idx) => {
-    const primary = p.image ?? INFRA_DUMMY_IMAGES[idx % INFRA_DUMMY_IMAGES.length];
+    const hasCustomGallery = Array.isArray(p.gallery) && p.gallery.length > 0;
+    const primary =
+      p.image ??
+      (hasCustomGallery ? p.gallery![0] : INFRA_DUMMY_IMAGES[idx % INFRA_DUMMY_IMAGES.length]);
+    const gallery = hasCustomGallery
+      ? p.gallery!
+      : [
+          primary,
+          IMAGES.heroSkyline,
+          IMAGES.powerSubstation,
+          IMAGES.bimStructure,
+          IMAGES.solarIndustrial,
+          IMAGES.hvacPlant,
+        ];
+
     return {
       id: p.id,
       routePath: `/projects/${p.id}`,
@@ -1570,20 +1703,27 @@ export function getAllProjectDossiers(): UnifiedProjectDossier[] {
       scopeServices: p.scopeServices ?? [p.scope],
       details: p.details ?? p.scope,
       image: primary,
-      gallery: [
-        primary,
-        IMAGES.heroSkyline,
-        IMAGES.powerSubstation,
-        IMAGES.bimStructure,
-        IMAGES.solarIndustrial,
-        IMAGES.hvacPlant,
-      ],
+      gallery,
       theme: 'green',
     };
   });
 
   const buildings: UnifiedProjectDossier[] = BUILDINGS_PROJECTS.map((p, idx) => {
-    const primary = p.image ?? BUILDING_DUMMY_IMAGES[idx % BUILDING_DUMMY_IMAGES.length];
+    const hasCustomGallery = Array.isArray(p.gallery) && p.gallery.length > 0;
+    const primary =
+      p.image ??
+      (hasCustomGallery ? p.gallery![0] : BUILDING_DUMMY_IMAGES[idx % BUILDING_DUMMY_IMAGES.length]);
+    const gallery = hasCustomGallery
+      ? p.gallery!
+      : [
+          primary,
+          IMAGES.hvacPlant,
+          IMAGES.heroSkyline,
+          IMAGES.bimStructure,
+          IMAGES.solarIndustrial,
+          IMAGES.powerSubstation,
+        ];
+
     return {
       id: p.id,
       routePath: `/projects/${p.id}`,
@@ -1599,14 +1739,7 @@ export function getAllProjectDossiers(): UnifiedProjectDossier[] {
       scopeServices: p.scopeServices ?? [p.scope],
       details: p.details ?? p.scope,
       image: primary,
-      gallery: [
-        primary,
-        IMAGES.hvacPlant,
-        IMAGES.heroSkyline,
-        IMAGES.bimStructure,
-        IMAGES.solarIndustrial,
-        IMAGES.powerSubstation,
-      ],
+      gallery,
       theme: 'gold',
     };
   });

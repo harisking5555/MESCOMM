@@ -15,10 +15,12 @@ import {
   ORG_DEPARTMENTS,
   CORPORATE_DIVISIONS,
   ASSOCIATES_PROFILES,
-  IMAGES,
+  STAFF_PHOTOS,
+  CHAR_MINAR_IMAGES,
 } from '../data/mescommData';
 import { RoutePath, useRouter } from '../context/RouterContext';
 import { PageBanner } from '../components/PageBanner';
+import { ResilientImage } from '../components/ResilientImage';
 import { RevealBlock, StaggerCard } from '../components/MotionPrimitives';
 
 const ASSOCIATE_ROUTES: Record<string, RoutePath> = {
@@ -39,8 +41,8 @@ export function LeadershipOverviewPage() {
         kicker="Executive Leadership & Directors"
         title="Principal Leadership"
         subtitle="Guided by NED-trained principal engineers with 20–28+ years of local and international experience."
-        image={IMAGES.powerSubstation}
-        imageAlt="Principal engineering leadership"
+        image={STAFF_PHOTOS[0]}
+        imageAlt="MESCOMM principal engineering leadership"
         breadcrumbs={[{ label: 'Leadership' }]}
         theme="green"
       />
@@ -48,17 +50,26 @@ export function LeadershipOverviewPage() {
       <section className="py-16 bg-white border-b border-[#DCE5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <RevealBlock className="rounded-none bg-green-gradient text-white p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-white/85">
-                Founder & Chief Executive Officer
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                {FOUNDER_DATA.name}
-              </h2>
-              <p className="text-sm text-white/90">{FOUNDER_DATA.credentials}</p>
-              <p className="text-sm sm:text-base text-white/95 leading-relaxed pt-1">
-                {FOUNDER_DATA.bioParagraphs[0]}
-              </p>
+            <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-center gap-6">
+              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/90 shadow-lg shrink-0 bg-white/10">
+                <ResilientImage
+                  src={FOUNDER_DATA.image}
+                  alt={`${FOUNDER_DATA.name} — ${FOUNDER_DATA.role}`}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-white/85">
+                  {FOUNDER_DATA.role}
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                  {FOUNDER_DATA.name}
+                </h2>
+                <p className="text-xs sm:text-sm text-white/90">{FOUNDER_DATA.credentials}</p>
+                <p className="text-sm text-white/95 leading-relaxed pt-1">
+                  {FOUNDER_DATA.bioParagraphs[0]}
+                </p>
+              </div>
             </div>
             <div className="lg:col-span-4 flex flex-col gap-3 lg:items-end">
               <button
@@ -94,15 +105,26 @@ export function LeadershipOverviewPage() {
                   className="bg-[#FAF6EE] border-r border-b border-[#E7D8B7] p-6 sm:p-7 flex flex-col justify-between"
                 >
                   <div>
-                    <p className="font-mono text-xs font-bold text-[#986914] mb-2">
-                      {assoc.experience}
-                    </p>
-                    <h4 className="font-display text-xl font-bold text-[#0B2E1E]">
-                      {assoc.name}
-                    </h4>
-                    <p className="text-xs font-semibold text-[#986914] mt-0.5 mb-3">
-                      {assoc.title}
-                    </p>
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-[#C6922E] shadow-sm shrink-0 bg-white">
+                        <ResilientImage
+                          src={assoc.image}
+                          alt={`${assoc.name} — ${assoc.title}`}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                      <div>
+                        <p className="font-mono text-[11px] font-bold text-[#986914] mb-0.5">
+                          {assoc.experience}
+                        </p>
+                        <h4 className="font-display text-lg font-bold text-[#0B2E1E] leading-snug">
+                          {assoc.name}
+                        </h4>
+                        <p className="text-xs font-semibold text-[#986914] mt-0.5">
+                          {assoc.title}
+                        </p>
+                      </div>
+                    </div>
                     <p className="text-sm text-[#4A6154] leading-relaxed line-clamp-4">
                       {assoc.bio[0]}
                     </p>
@@ -137,7 +159,7 @@ export function OurTeamPage() {
         kicker="MESCOMM Team & Associates"
         title="Our Engineering Team & Organogram"
         subtitle="Multi-disciplinary electrical, IT/ELV, mechanical, structural, and site supervision specialists."
-        image={IMAGES.bimStructure}
+        image={STAFF_PHOTOS[1]}
         imageAlt="MESCOMM engineering team collaborating on technical designs"
         breadcrumbs={[{ label: 'Leadership', path: '/leadership' }, { label: 'Our Team' }]}
         theme="green"
@@ -158,8 +180,15 @@ export function OurTeamPage() {
             <button
               type="button"
               onClick={() => navigate('/who-we-are/ceos-vision')}
-              className="w-full text-center p-6 rounded-none bg-green-gradient bg-green-gradient-hover text-white transition-all"
+              className="w-full text-center p-6 rounded-none bg-green-gradient bg-green-gradient-hover text-white transition-all flex flex-col items-center"
             >
+              <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-white/90 shadow-md mb-3 bg-white/10">
+                <ResilientImage
+                  src={FOUNDER_DATA.image}
+                  alt={`${FOUNDER_DATA.name} — ${FOUNDER_DATA.role}`}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
               <p className="text-xs font-semibold text-white/85 mb-1">Founder & CEO</p>
               <h3 className="font-display text-xl font-bold text-white">{FOUNDER_DATA.name}</h3>
               <p className="text-xs text-white/90 mt-1">
@@ -180,7 +209,11 @@ export function OurTeamPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 border-t border-l border-[#DCE5DF]">
-            {ORG_DEPARTMENTS.map((dept, idx) => (
+            {ORG_DEPARTMENTS.map((dept, idx) => {
+              const matchedAssoc = ASSOCIATES_PROFILES.find(
+                (a) => a.name.toLowerCase() === dept.leadName.toLowerCase()
+              );
+              return (
               <StaggerCard
                 key={dept.id}
                 index={idx}
@@ -188,12 +221,25 @@ export function OurTeamPage() {
               >
                 <div>
                   <div className="pb-4 mb-4 border-b border-[#E6EEE9]">
-                    <p className="text-xs font-bold text-[#11663E] mb-1">{dept.department}</p>
-                    <h3 className="font-display text-lg font-bold text-[#0B2E1E]">
-                      {dept.leadName}
-                    </h3>
-                    <p className="text-xs font-medium text-[#33483D] mt-0.5">{dept.leadTitle}</p>
-                    <p className="text-xs text-[#556B5E] mt-1">{dept.leadCredentials}</p>
+                    <p className="text-xs font-bold text-[#11663E] mb-2">{dept.department}</p>
+                    <div className="flex items-center gap-3">
+                      {matchedAssoc && (
+                        <div className="w-12 h-12 rounded-full overflow-hidden border border-[#11663E] shrink-0">
+                          <ResilientImage
+                            src={matchedAssoc.image}
+                            alt={dept.leadName}
+                            className="w-full h-full object-cover object-top"
+                          />
+                        </div>
+                      )}
+                      <div>
+                        <h3 className="font-display text-lg font-bold text-[#0B2E1E] leading-snug">
+                          {dept.leadName}
+                        </h3>
+                        <p className="text-xs font-medium text-[#33483D] mt-0.5">{dept.leadTitle}</p>
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#556B5E] mt-2">{dept.leadCredentials}</p>
                   </div>
 
                   {dept.members.length > 0 && (
@@ -221,7 +267,8 @@ export function OurTeamPage() {
                   </ul>
                 </div>
               </StaggerCard>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -254,9 +301,24 @@ export function OurTeamPage() {
                 className="p-6 sm:p-7 border-r border-b border-[#DCE5DF] bg-[#F8FAF9] flex flex-col justify-between"
               >
                 <div>
-                  <p className="text-xs font-semibold text-[#11663E] mb-1">{assoc.discipline}</p>
-                  <h3 className="font-display text-xl font-bold text-[#0B2E1E]">{assoc.name}</h3>
-                  <p className="text-xs font-medium text-[#4A6154] mb-4">{assoc.title}</p>
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-[#11663E] shadow-sm shrink-0 bg-white">
+                      <ResilientImage
+                        src={assoc.image}
+                        alt={`${assoc.name} — ${assoc.title}`}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-semibold text-[#11663E] mb-0.5">
+                        {assoc.discipline}
+                      </p>
+                      <h3 className="font-display text-lg font-bold text-[#0B2E1E] leading-snug">
+                        {assoc.name}
+                      </h3>
+                      <p className="text-xs font-medium text-[#4A6154] mt-0.5">{assoc.title}</p>
+                    </div>
+                  </div>
                   <p className="text-sm text-[#4A6154] leading-relaxed line-clamp-4">
                     {assoc.bio[0]}
                   </p>
@@ -269,6 +331,36 @@ export function OurTeamPage() {
                   <span>Open Full Profile</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
+              </StaggerCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-[#F8FAF9] border-t border-[#DCE5DF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#11663E] mb-1.5">
+              People of MESCOMM
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B2E1E]">
+              Engineering Team & Studio
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {STAFF_PHOTOS.map((photoUrl, idx) => (
+              <StaggerCard
+                key={photoUrl}
+                index={idx}
+                className="aspect-[4/3] overflow-hidden border border-[#DCE5DF] bg-white"
+              >
+                <ResilientImage
+                  src={photoUrl}
+                  alt={`MESCOMM engineering staff member ${idx + 1}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
               </StaggerCard>
             ))}
           </div>
@@ -328,8 +420,8 @@ export function AwardsAccreditationPage() {
         kicker="Statutory Licensing & Professional Credentials"
         title="Awards & Accreditation"
         subtitle="Licensed by PEC, incorporated with SECP, and led by internationally certified engineers."
-        image={IMAGES.bimStructure}
-        imageAlt="Official engineering credentials and technical certifications"
+        image={CHAR_MINAR_IMAGES[3]}
+        imageAlt="Official engineering credentials and flagship urban engineering showcase"
         breadcrumbs={[
           { label: 'Leadership', path: '/leadership' },
           { label: 'Awards & Accreditation' },
@@ -433,7 +525,7 @@ export function AssociateDetailPage({ associateId }: { associateId: string }) {
         kicker="Associates & Partners"
         title={assoc.name}
         subtitle={`${assoc.title} · ${assoc.experience}`}
-        image={IMAGES.bimStructure}
+        image={STAFF_PHOTOS[2]}
         imageAlt={`${assoc.name} — ${assoc.title}`}
         breadcrumbs={[
           { label: 'Our Team', path: '/leadership/our-team' },
@@ -446,8 +538,12 @@ export function AssociateDetailPage({ associateId }: { associateId: string }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <RevealBlock direction="left" className="lg:col-span-4 space-y-6">
             <div className="p-6 sm:p-7 rounded-none bg-[#F8FAF9] border border-[#DCE5DF] space-y-4">
-              <div className="w-11 h-11 bg-green-gradient text-white flex items-center justify-center">
-                <Award className="w-5 h-5" />
+              <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#11663E] shadow-sm bg-white">
+                <ResilientImage
+                  src={assoc.image}
+                  alt={`${assoc.name} — ${assoc.title}`}
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
               <div>
                 <h2 className="font-display text-xl font-bold text-[#0B2E1E]">{assoc.name}</h2>

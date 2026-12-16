@@ -5,7 +5,7 @@ import {
   CAREER_DATA,
   FIRM_DETAILS,
   FOUNDER_DATA,
-  IMAGES,
+  STAFF_PHOTOS,
   JobOpening,
   buildWhatsAppUrl,
   launchWhatsApp,
@@ -26,8 +26,8 @@ export function WhyJoinUsPage() {
         kicker="Careers at MESCOMM"
         title="Why Join MESCOMM"
         subtitle="Build a rewarding engineering career mentored by 28+ year industry leaders."
-        image={IMAGES.campusHealthcare}
-        imageAlt="Engineering professionals collaborating at campus"
+        image={STAFF_PHOTOS[1]}
+        imageAlt="MESCOMM Consulting Engineers engineering staff"
         breadcrumbs={[{ label: 'Career' }, { label: 'Why Join Us' }]}
         theme="gold"
       />
@@ -131,8 +131,8 @@ export function JobOpportunitiesPage() {
         kicker="Karachi Head Office & Site Teams"
         title="Job Opportunities"
         subtitle="Explore current engineering, 3D BIM, and site supervision openings at MESCOMM."
-        image={IMAGES.bimStructure}
-        imageAlt="Engineering workspace and BIM modeling studio"
+        image={STAFF_PHOTOS[3]}
+        imageAlt="MESCOMM Consulting Engineers studio team"
         breadcrumbs={[{ label: 'Career', path: '/career/why-join-us' }, { label: 'Job Opportunities' }]}
         theme="green"
       />

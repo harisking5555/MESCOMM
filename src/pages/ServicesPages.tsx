@@ -4,7 +4,6 @@ import { CLIENT_SERVICES, SERVICE_CATEGORIES } from '../data/mescommData';
 import { RoutePath, useRouter } from '../context/RouterContext';
 import { PageBanner } from '../components/PageBanner';
 import { StaggerCard, RevealBlock } from '../components/MotionPrimitives';
-import { IMAGES } from '../data/mescommData';
 
 const SERVICE_GROUPS: {
   group: 'Urban Planning' | 'Civil & Architectural Services' | 'Management';
@@ -38,8 +37,8 @@ export function AllServicesPage() {
         kicker="Services & Engineering Disciplines"
         title="One-Window Multi-Disciplinary Engineering"
         subtitle="Urban planning, infrastructure design, civil & architectural services, MEP, and management."
-        image={IMAGES.hvacPlant}
-        imageAlt="Modern MEP and HVAC chilled-water plant room"
+        image="https://i.postimg.cc/nrGjTMp2/5-Metromax-Textile-Factory-KCIP-Karachi-(1).jpg"
+        imageAlt="Metromax Textile Factory industrial MEP engineering facility"
         breadcrumbs={[{ label: 'Services' }]}
         theme="green"
       />

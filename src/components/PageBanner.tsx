@@ -31,16 +31,14 @@ export function PageBanner({
   const { navigate } = useRouter();
 
   const scrimGradient =
-    theme === 'gold'
-      ? 'linear-gradient(95deg, rgba(78,51,8,0.62) 0%, rgba(152,105,20,0.38) 55%, rgba(198,146,46,0.14) 100%)'
-      : 'linear-gradient(95deg, rgba(9,52,32,0.62) 0%, rgba(17,102,62,0.38) 55%, rgba(30,158,97,0.14) 100%)';
+    'linear-gradient(95deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.28) 55%, rgba(0,0,0,0.12) 100%)';
 
   return (
     <section
-      className={`relative w-full overflow-hidden text-white border-b ${
+      className={`relative w-full overflow-hidden text-white border-b bg-[#111614] ${
         theme === 'gold'
-          ? 'bg-[#6E490A] border-[#986914]/30'
-          : 'bg-[#083B23] border-[#0B4F30]/30'
+          ? 'border-[#986914]/30'
+          : 'border-[#0B4F30]/30'
       }`}
     >
       <div className="absolute inset-0">

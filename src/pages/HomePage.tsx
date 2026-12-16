@@ -15,9 +15,11 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import {
   FIRM_DETAILS,
-  IMAGES,
+  CHAR_MINAR_IMAGES,
+  STAFF_PHOTOS,
   INTRO_DATA,
   FOUNDER_DATA,
+  ASSOCIATES_PROFILES,
   CLIENT_SERVICES,
   CLIENT_SECTORS,
   getAllProjectDossiers,
@@ -29,9 +31,9 @@ import { MarqueeStrip } from '../components/MarqueeStrip';
 
 const HERO_SLIDES = [
   {
-    id: 'mep-skyline',
-    image: IMAGES.heroSkyline,
-    alt: 'Modern sustainable commercial tower with solar rooftop arrays and landscaped courtyard',
+    id: 'char-minar-0',
+    image: CHAR_MINAR_IMAGES[0],
+    alt: 'Rehabilitation of Char Minar Chorangi Karachi architectural render 1',
     kicker: 'PEC CONSULT/2813 · Karachi, Pakistan',
     headline: 'Reliable Engineering Excellence',
     description:
@@ -40,10 +42,10 @@ const HERO_SLIDES = [
     ctaPath: '/contact' as RoutePath,
   },
   {
-    id: 'power-substation',
-    image: IMAGES.powerSubstation,
-    alt: 'Medium-voltage electrical substation and power distribution infrastructure',
-    kicker: 'Power & Infrastructure',
+    id: 'char-minar-1',
+    image: CHAR_MINAR_IMAGES[1],
+    alt: 'Rehabilitation of Char Minar Chorangi Karachi architectural render 2',
+    kicker: 'Char Minar Chorangi · Bahadurabad, Karachi',
     headline: 'Power Distribution & Utility Networks',
     description:
       '150-acre campus rehabilitations, CPEC Gwadar corridors & wet/dry utility networks.',
@@ -51,15 +53,37 @@ const HERO_SLIDES = [
     ctaPath: '/projects/infrastructure' as RoutePath,
   },
   {
-    id: 'hvac-mechanical',
-    image: IMAGES.hvacPlant,
-    alt: 'Central chilled-water HVAC plant room and insulated mechanical piping',
-    kicker: 'Building & Industrial Systems',
+    id: 'char-minar-2',
+    image: CHAR_MINAR_IMAGES[2],
+    alt: 'Rehabilitation of Char Minar Chorangi Karachi architectural render 3',
+    kicker: 'One-Window Engineering Consultancy',
     headline: 'HVAC, Medical Gases & Life Safety',
     description:
       'Hospital, laboratory, and industrial MEP engineering under one window.',
     ctaLabel: 'Explore Services',
     ctaPath: '/services' as RoutePath,
+  },
+  {
+    id: 'char-minar-3',
+    image: CHAR_MINAR_IMAGES[3],
+    alt: 'Rehabilitation of Char Minar Chorangi Karachi architectural render 4',
+    kicker: 'Urban Rehabilitation · Jinnah Town Karachi',
+    headline: 'Street Lighting, EV & Smart Utilities',
+    description:
+      'Low-voltage distribution, landscape lighting, fountains & BOQ costing.',
+    ctaLabel: 'View Char Minar Project',
+    ctaPath: '/projects/char-minar-chorangi' as RoutePath,
+  },
+  {
+    id: 'char-minar-4',
+    image: CHAR_MINAR_IMAGES[4],
+    alt: 'Rehabilitation of Char Minar Chorangi Karachi architectural render 5',
+    kicker: '28+ Years Senior Leadership',
+    headline: 'Precision Design & Site Supervision',
+    description:
+      '3D BIM coordination, impartial tender vetting & turnkey MEP solutions.',
+    ctaLabel: 'Explore Portfolio',
+    ctaPath: '/projects' as RoutePath,
   },
 ];
 
@@ -93,7 +117,7 @@ const METRICS = [
 const PROJECT_HIGHLIGHT_SLIDES = [
   {
     id: 'dk-riaz-fcc',
-    image: IMAGES.campusHealthcare,
+    image: 'https://i.postimg.cc/KzdrCKXc/2-Dr-D-K-Riaz-Hospital-Turbat-(1).jpg',
     alt: 'Dr. D.K Riaz Memorial Hospital healthcare MEP engineering',
     tag: 'Buildings · KECH District Turbat · 88,000 Sq. ft',
     title: 'Dr. D.K RIAZ MEMORIAL HOSPITAL TURBAT',
@@ -103,7 +127,7 @@ const PROJECT_HIGHLIGHT_SLIDES = [
   },
   {
     id: 'metromax-cluster',
-    image: IMAGES.solarIndustrial,
+    image: 'https://i.postimg.cc/nrGjTMp2/5-Metromax-Textile-Factory-KCIP-Karachi-(1).jpg',
     alt: 'Metromax warehouse and textile factory industrial MEP',
     tag: 'Buildings · KCIP Karachi · 150,000 Sq. ft',
     title: 'METROMAX WAREHOUSE/TEXTILE FACTORY',
@@ -113,7 +137,7 @@ const PROJECT_HIGHLIGHT_SLIDES = [
   },
   {
     id: 'char-minar-gwadar',
-    image: IMAGES.powerSubstation,
+    image: CHAR_MINAR_IMAGES[1],
     alt: 'Rehabilitation of Char Minar Chorangi urban infrastructure',
     tag: 'Infrastructure · Bahadurabad Karachi · Roundabout + 2 km Road',
     title: 'REHABILITATION OF CHAR MINAR CHORANGI',
@@ -186,8 +210,8 @@ export function HomePage() {
 
   return (
     <div>
-      {/* 1. Full-Width Hero Banner with Dedicated Green Gradient + Separate Gold Button */}
-      <section className="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[590px] bg-[#071A11] text-white overflow-hidden flex items-center">
+      {/* 1. Full-Width Hero Banner with Light Black Overlay + Dedicated Green/Gold Buttons */}
+      <section className="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[590px] bg-[#111614] text-white overflow-hidden flex items-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSlide.id}
@@ -206,7 +230,7 @@ export function HomePage() {
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(95deg, rgba(8,59,35,0.62) 0%, rgba(17,102,62,0.36) 55%, rgba(17,102,62,0.12) 100%)',
+                  'linear-gradient(95deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0.24) 55%, rgba(0,0,0,0.08) 100%)',
               }}
             />
           </motion.div>
@@ -399,11 +423,11 @@ export function HomePage() {
           <RevealBlock direction="right" className="lg:col-span-6">
             <div className="relative h-full min-h-[280px] sm:min-h-[340px] overflow-hidden border border-[#DCE5DF]">
               <ResilientImage
-                src={IMAGES.bimStructure}
-                alt="MESCOMM engineering workstation displaying 3D BIM model"
-                className="w-full h-full object-cover"
+                src={STAFF_PHOTOS[0]}
+                alt="MESCOMM Consulting Engineers Karachi engineering team"
+                className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#083B23]/75 via-[#11663E]/30 to-transparent p-6 sm:p-8 text-white">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/25 to-transparent p-6 sm:p-8 text-white">
                 <p className="text-xs font-semibold text-white/95 mb-1 drop-shadow-xs">
                   Standardized Philosophy
                 </p>
@@ -652,24 +676,65 @@ export function HomePage() {
             className="lg:col-span-5 bg-gold-gradient text-white p-7 sm:p-8 flex flex-col justify-between"
           >
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-white/90 mb-1.5">
-                CEO’s Vision & Leadership
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-white/90 shrink-0 shadow-md bg-white/10">
+                  <ResilientImage
+                    src={FOUNDER_DATA.image}
+                    alt={`${FOUNDER_DATA.name} — ${FOUNDER_DATA.role}`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-white/90 mb-1">
+                    CEO’s Vision & Leadership
+                  </p>
+                  <h2 className="font-display text-2xl sm:text-2xl font-bold text-white leading-tight">
+                    {FOUNDER_DATA.name}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-white/90 mt-1">
+                    {FOUNDER_DATA.experience} · NED University
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm italic text-white/95 bg-black/15 border-l-2 border-white px-3.5 py-2.5 leading-relaxed">
+                “{FOUNDER_DATA.quote}”
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                {FOUNDER_DATA.name}
-              </h2>
-              <p className="text-sm text-white/90 mt-1">
-                {FOUNDER_DATA.experience} · NED University
-              </p>
+
               <p className="mt-4 text-sm text-white/95 leading-relaxed">
-                Over 28 years planning and designing MV/LV networks, substations, street lighting, telecom, and building MEP systems.
+                Over 28 years planning and designing MV/LV networks, substations, street lighting, telecom, and building MEP systems—from Madina Munawwara to Halcrow Pakistan and MESCOMM.
               </p>
-              <p className="mt-4 text-sm italic text-white leading-relaxed">
-                “{FOUNDER_DATA.mission}”
-              </p>
+
+              <div className="mt-5 pt-4 border-t border-white/25">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-white/85 mb-2.5">
+                  Principal Directors & Discipline Leads
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  {ASSOCIATES_PROFILES.map((assoc) => (
+                    <button
+                      key={assoc.id}
+                      type="button"
+                      onClick={() => navigate(`/associates/${assoc.id}` as RoutePath)}
+                      title={`${assoc.name} — ${assoc.title}`}
+                      className="group flex items-center gap-2 text-left bg-white/10 hover:bg-white/20 pr-3 pl-1 py-1 rounded-full transition-colors"
+                    >
+                      <span className="w-9 h-9 rounded-full overflow-hidden border border-white/85 shrink-0 block">
+                        <ResilientImage
+                          src={assoc.image}
+                          alt={assoc.name}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </span>
+                      <span className="text-[11px] font-semibold text-white leading-tight">
+                        {assoc.name.replace('Engr. ', '')}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className="mt-7 pt-5 border-t border-white/25 flex flex-wrap gap-3">
+            <div className="mt-6 pt-5 border-t border-white/25 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => navigate('/who-we-are/ceos-vision')}
