@@ -21,7 +21,7 @@ import { StaggerCard, RevealBlock } from '../components/MotionPrimitives';
 
 /* ============================================================================
  * 1. MASTER ALL PROJECTS PORTFOLIO PAGE (/projects)
- *    16 Supplied Projects (13 Infrastructure + 3 Buildings)
+ *    17 Supplied Projects (13 Infrastructure + 4 Buildings)
  * ==========================================================================*/
 export function AllProjectsPage() {
   const { navigate } = useRouter();
@@ -390,7 +390,7 @@ export function BuildingsProjectsPage() {
             </span>
           </RevealBlock>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {buildingDossiers.map((proj, idx) => (
               <StaggerCard
                 key={proj.id}

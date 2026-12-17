@@ -95,9 +95,9 @@ const METRICS = [
     route: '/who-we-are/ceos-vision' as RoutePath,
   },
   {
-    value: '16 Projects',
+    value: '17 Projects',
     label: 'Flagship Portfolio',
-    detail: '13 Infrastructure & 3 Buildings',
+    detail: '13 Infrastructure & 4 Buildings',
     route: '/projects' as RoutePath,
   },
   {
@@ -163,6 +163,7 @@ const CLIENT_MARQUEE_ITEMS = [
   'Dr. D.K Riaz Memorial Hospital Turbat (88,000 Sq. ft)',
   'Jinnah Histopathology Lab (JPMC Karachi)',
   'Metromax Warehouse/Textile Factory (150,000 Sq. ft)',
+  'Kal Kola Factory (Industrial MEP)',
 ];
 
 const FEATURED_SECTORS = CLIENT_SECTORS.filter((s) =>

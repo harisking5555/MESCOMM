@@ -736,6 +736,13 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The project consists of rehabilitation of existing overhead electrical infrastructure works, including transformation of overhead networks into an underground dry utilities system. The project features a central 11kV powerhouse with complete HVAC, firefighting, and plumbing services. The lead consultant Halcrow Pakistan Pvt Ltd engaged us for the above-mentioned services.',
+    image: 'https://i.postimg.cc/prrT5hHQ/FC-College-Lahore-(1).jpg',
+    gallery: [
+      'https://i.postimg.cc/prrT5hHQ/FC-College-Lahore-(1).jpg',
+      'https://i.postimg.cc/J00nHDLk/FC-College-Lahore-(2).jpg',
+      'https://i.postimg.cc/T11w5L69/FC-College-Lahore-(3).jpg',
+      'https://i.postimg.cc/rsHp1VV5/FC-College-Lahore-(4).jpg',
+    ],
   },
   {
     id: 'ghandhara-echs',
@@ -792,6 +799,13 @@ export const INFRASTRUCTURE_PROJECTS: InfrastructureProject[] = [
     ],
     details:
       'The project is a state-of-the-art development comprising complete rehabilitation of the roundabout, parking areas, and 0.5 km connecting roads. The EPC contractor Saba Enterprises engaged us for the above-mentioned services.',
+    image: 'https://i.postimg.cc/wMrBXqxg/dhoraji-(1).jpg',
+    gallery: [
+      'https://i.postimg.cc/wMrBXqxg/dhoraji-(1).jpg',
+      'https://i.postimg.cc/VvhNqfsw/dhoraji-(2).jpg',
+      'https://i.postimg.cc/tJcg3qRj/dhoraji-(3).jpg',
+      'https://i.postimg.cc/Y2DjK36j/dhoraji-(4).jpg',
+    ],
   },
   {
     id: 'the-garden-residency',
@@ -1105,6 +1119,32 @@ export const BUILDINGS_PROJECTS: BuildingProject[] = [
       'https://i.postimg.cc/L53Yvh2V/5-Metromax-Textile-Factory-KCIP-Karachi-(3).jpg',
     ],
   },
+  {
+    id: 'kal-kola-factory',
+    name: 'KAL KOLA FACTORY',
+    leadingConsultant: 'MESCOMM Consulting Engineers',
+    client: 'Kal Kola Beverage Plant',
+    location: 'Pakistan',
+    area: 'Industrial Facility',
+    scope: 'Complete Industrial MEP System Design',
+    scopeCategory: 'Complete Industrial MEP System Design',
+    scopeServices: [
+      'Medium & Low Voltage Power Distribution',
+      'Internal & Industrial Lighting System',
+      'Emergency Lighting & Earthing System',
+      'Fire Alarm & Firefighting System',
+      'HVAC & Industrial Ventilation System',
+      'Water Supply & Drainage Network',
+      'BOQ & Costing',
+    ],
+    details:
+      'Industrial bottling and production factory engineering assignment encompassing coordinated electrical, HVAC, plumbing, firefighting, and utility infrastructure design.',
+    image: 'https://i.postimg.cc/prrT5hHY/Kal-Kola-factory-(1).jpg',
+    gallery: [
+      'https://i.postimg.cc/prrT5hHY/Kal-Kola-factory-(1).jpg',
+      'https://i.postimg.cc/C551nBg4/Kal-Kola-factory-(2).jpg',
+    ],
+  },
 ];
 
 /* ============================================================================
@@ -1293,7 +1333,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
       'Forman Christian College Lahore Network Rehabilitation (150 Acre)',
       'Jinnah Histopathology Lab Diagnostic Teaching Facility (10,000 Sq. ft)',
     ],
-    image: 'https://i.postimg.cc/nhc7RKs1/3-Jinnah-Histopathology-Lab-Karachi-(1).png',
+    image: 'https://i.postimg.cc/prrT5hHQ/FC-College-Lahore-(1).jpg',
   },
   {
     id: 'residential',
