@@ -1120,7 +1120,7 @@ export const BUILDINGS_PROJECTS: BuildingProject[] = [
     ],
   },
   {
-    id: 'kal-kola-factory',
+    id: 'kala-kola-factory',
     name: 'KALA KOLA FACTORY',
     leadingConsultant: 'Noor Associates',
     client: 'UTM Pvt Ltd',

@@ -1,7 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { LOGO_URL } from '../data/mescommData';
+import {
+  LOGO_URL,
+  INFRASTRUCTURE_PROJECTS,
+  BUILDINGS_PROJECTS,
+} from '../data/mescommData';
 import { RoutePath, useRouter } from '../context/RouterContext';
 
 interface DropdownLink {
@@ -21,6 +25,10 @@ interface NavGroup {
   sections?: DropdownSection[];
   columns?: 1 | 2 | 3;
 }
+
+const INFRA_COUNT = INFRASTRUCTURE_PROJECTS.length;
+const BUILDINGS_COUNT = BUILDINGS_PROJECTS.length;
+const TOTAL_PROJECTS_COUNT = INFRA_COUNT + BUILDINGS_COUNT;
 
 const NAV_GROUPS: NavGroup[] = [
   {
@@ -91,7 +99,7 @@ const NAV_GROUPS: NavGroup[] = [
         links: [
           { label: 'Architectural', path: '/services/architectural' },
           { label: 'Structure', path: '/services/structure' },
-          { label: 'MEP (Mechanical, Electrical, Plumbing, Fire)', path: '/services/mep' },
+          { label: 'MEP (Mech, Elec, Plumbing, Fire)', path: '/services/mep' },
           { label: 'Project Management', path: '/services/project-management' },
           { label: 'Contracts', path: '/services/contracts' },
         ],
@@ -106,9 +114,9 @@ const NAV_GROUPS: NavGroup[] = [
       {
         heading: 'Project Portfolio',
         links: [
-          { label: 'All Projects (16)', path: '/projects' },
-          { label: 'Infrastructure Projects (13)', path: '/projects/infrastructure' },
-          { label: 'Buildings Projects (3)', path: '/projects/buildings' },
+          { label: `All Projects (${TOTAL_PROJECTS_COUNT})`, path: '/projects' },
+          { label: `Infrastructure Projects (${INFRA_COUNT})`, path: '/projects/infrastructure' },
+          { label: `Buildings Projects (${BUILDINGS_COUNT})`, path: '/projects/buildings' },
         ],
       },
       {
@@ -118,8 +126,8 @@ const NAV_GROUPS: NavGroup[] = [
           { label: 'FC College Lahore (150 Acre)', path: '/projects/fcc-lahore-rehab' },
           { label: 'Ghandhara ECHS (50kW + BESS)', path: '/projects/ghandhara-echs' },
           { label: 'Dr. D.K Riaz Hospital Turbat', path: '/projects/dk-riaz-memorial-hospital' },
-          { label: 'Jinnah Histopathology Lab', path: '/projects/jinnah-histopathology-lab' },
           { label: 'Metromax Textile Factory', path: '/projects/metromax-kcip' },
+          { label: 'Kala Kola Factory (KCIP)', path: '/projects/kala-kola-factory' },
         ],
       },
     ],

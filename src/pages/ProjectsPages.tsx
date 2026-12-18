@@ -495,7 +495,8 @@ export function BuildingsProjectsPage() {
 export function IndividualProjectPage({ projectId }: { projectId: string }) {
   const { navigate } = useRouter();
   const allProjects = useMemo(() => getAllProjectDossiers(), []);
-  const currentIdx = allProjects.findIndex((p) => p.id === projectId);
+  const normalizedId = projectId === 'kal-kola-factory' ? 'kala-kola-factory' : projectId;
+  const currentIdx = allProjects.findIndex((p) => p.id === normalizedId);
   const project = currentIdx >= 0 ? allProjects[currentIdx] : allProjects[0];
 
   const prevProject =

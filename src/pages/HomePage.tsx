@@ -87,19 +87,16 @@ const HERO_SLIDES = [
   },
 ];
 
-const METRICS = [
+const STATIC_METRICS_PREFIX = [
   {
     value: '28+ Years',
     label: 'Principal Experience',
     detail: 'Power, MEP, ELV & civil leadership',
     route: '/who-we-are/ceos-vision' as RoutePath,
   },
-  {
-    value: '26 Projects',
-    label: 'Flagship Portfolio',
-    detail: '13 Infrastructure & 13 Buildings',
-    route: '/projects' as RoutePath,
-  },
+];
+
+const STATIC_METRICS_SUFFIX = [
   {
     value: '11 Sectors',
     label: 'Specialized Coverage',
@@ -189,6 +186,20 @@ export function HomePage() {
 
   const servicePagesCount = Math.ceil(CLIENT_SERVICES.length / 3);
 
+  const allProjects = getAllProjectDossiers();
+  const infraCount = allProjects.filter((p) => p.category === 'Infrastructure').length;
+  const buildingCount = allProjects.filter((p) => p.category === 'Buildings').length;
+  const metrics = [
+    ...STATIC_METRICS_PREFIX,
+    {
+      value: `${allProjects.length} Projects`,
+      label: 'Flagship Portfolio',
+      detail: `${infraCount} Infrastructure & ${buildingCount} Buildings`,
+      route: '/projects' as RoutePath,
+    },
+    ...STATIC_METRICS_SUFFIX,
+  ];
+
   useEffect(() => {
     const heroTimer = setInterval(() => {
       setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -198,10 +209,10 @@ export function HomePage() {
 
   useEffect(() => {
     const metricTimer = setInterval(() => {
-      setActiveMetricIdx((prev) => (prev + 1) % METRICS.length);
+      setActiveMetricIdx((prev) => (prev + 1) % metrics.length);
     }, 3000);
     return () => clearInterval(metricTimer);
-  }, []);
+  }, [metrics.length]);
 
   useEffect(() => {
     if (servicePaused) return;
@@ -213,9 +224,6 @@ export function HomePage() {
 
   const activeSlide = HERO_SLIDES[heroIdx];
   const visibleServices = CLIENT_SERVICES.slice(servicePage * 3, servicePage * 3 + 3);
-  const allProjects = getAllProjectDossiers();
-  const infraCount = allProjects.filter((p) => p.category === 'Infrastructure').length;
-  const buildingCount = allProjects.filter((p) => p.category === 'Buildings').length;
 
   return (
     <div>
@@ -333,7 +341,7 @@ export function HomePage() {
       <section className="py-8 sm:py-10 bg-white border-b border-[#DCE5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#DCE5DF]">
-            {METRICS.map((metric, idx) => {
+            {metrics.map((metric, idx) => {
               const isHighlighted = activeMetricIdx === idx;
               return (
                 <button
