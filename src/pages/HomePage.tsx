@@ -95,9 +95,9 @@ const METRICS = [
     route: '/who-we-are/ceos-vision' as RoutePath,
   },
   {
-    value: '17 Projects',
+    value: '26 Projects',
     label: 'Flagship Portfolio',
-    detail: '13 Infrastructure & 4 Buildings',
+    detail: '13 Infrastructure & 13 Buildings',
     route: '/projects' as RoutePath,
   },
   {
@@ -163,7 +163,15 @@ const CLIENT_MARQUEE_ITEMS = [
   'Dr. D.K Riaz Memorial Hospital Turbat (88,000 Sq. ft)',
   'Jinnah Histopathology Lab (JPMC Karachi)',
   'Metromax Warehouse/Textile Factory (150,000 Sq. ft)',
-  'Kal Kola Factory (Industrial MEP)',
+  'Kala Kola Factory, KCIP (120,000 Sq. ft)',
+  'Indus Pencil Factory, PQIP (125,000 Sq. ft)',
+  'Haxogon Financial Tower Lahore (60,000 Sq. ft)',
+  'HUB Salt Factory, PQIP (60,000 Sq. ft)',
+  'Nano Technology Building, NED University (30,000 Sq. ft)',
+  'Elite Offices & Warehouses, Hub River Road (40,000 Sq. ft)',
+  'Green Chillers & MT-1000 Cold Warehouses (95,000 Sq. ft)',
+  'Sindh Secondary Education Project (250 Schools · ADB)',
+  'Crown Grains Flour Mill, PQIP (40,000 Sq. ft)',
 ];
 
 const FEATURED_SECTORS = CLIENT_SECTORS.filter((s) =>

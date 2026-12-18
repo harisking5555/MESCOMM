@@ -21,7 +21,7 @@ import { StaggerCard, RevealBlock } from '../components/MotionPrimitives';
 
 /* ============================================================================
  * 1. MASTER ALL PROJECTS PORTFOLIO PAGE (/projects)
- *    17 Supplied Projects (13 Infrastructure + 4 Buildings)
+ *    26 Supplied Projects (13 Infrastructure + 13 Buildings)
  * ==========================================================================*/
 export function AllProjectsPage() {
   const { navigate } = useRouter();
@@ -351,7 +351,7 @@ export function InfrastructureProjectsPage() {
 }
 
 /* ============================================================================
- * 3. BUILDINGS PROJECTS PAGE (/projects/buildings) — 3 Supplied Projects
+ * 3. BUILDINGS PROJECTS PAGE (/projects/buildings) — 13 Supplied Projects
  *    Dedicated Golden Gradient & Champagne Theme
  * ==========================================================================*/
 export function BuildingsProjectsPage() {
@@ -364,9 +364,9 @@ export function BuildingsProjectsPage() {
   return (
     <div>
       <PageBanner
-        kicker="Signature Buildings · Healthcare, Diagnostics & Export Factories"
+        kicker="Signature Buildings · Healthcare, Factories, Cold Storage & Education"
         title="Buildings Projects"
-        subtitle="Complete MEP design including MV substations, medical gases, HVAC, fire detection & BOQs."
+        subtitle="Complete MEP design including MV substations, medical gases, HVAC, solar coordination, fire detection & BOQs."
         image="https://i.postimg.cc/KzdrCKXc/2-Dr-D-K-Riaz-Hospital-Turbat-(1).jpg"
         imageAlt="Dr. D.K Riaz Memorial Hospital multi-storey building MEP project"
         breadcrumbs={[{ label: 'Projects', path: '/projects' }, { label: 'Buildings' }]}
@@ -381,7 +381,7 @@ export function BuildingsProjectsPage() {
                 Complete MEP Building Dossiers
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B2E1E]">
-                Hospital, Histopathology Lab & Textile Factory MEP
+                Healthcare, Industrial Factories, Cold Storage & Educational MEP
               </h2>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#986914] tabular-nums">
@@ -390,7 +390,7 @@ export function BuildingsProjectsPage() {
             </span>
           </RevealBlock>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {buildingDossiers.map((proj, idx) => (
               <StaggerCard
                 key={proj.id}
